@@ -8,6 +8,20 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Inspire Presence — Gestão da Equipe</title>
 
+  <!--
+    Ícone da aba. Vai embutido em base64 pelo mesmo motivo do logo: o painel é
+    um arquivo só, sem pasta de assets para hospedar junto.
+
+    Duas versões porque o pássaro é azul-marinho: em navegador com barra de
+    abas escura ele sumiria contra o fundo.
+  -->
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" media="(prefers-color-scheme: dark)">
+  <!-- Sem media: navegadores que ignoram a regra acima ainda recebem um ícone. -->
+  <link rel="alternate icon" type="image/png" href="data:image/png;base64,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">
+  <!-- iOS recorta o transparente em preto, então esta vai com fundo sólido. -->
+  <link rel="apple-touch-icon" href="data:image/png;base64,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">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -370,17 +384,25 @@ h3 { font-size: 16px; }
   border-bottom: 1px solid var(--border);
 }
 
-.header__menu { display: none; }
+/*
+ * Precisa das duas classes: .icon-btn vem depois no arquivo e define
+ * display:grid, então um seletor de classe única perdia a disputa e o botão
+ * aparecia no desktop, onde a barra lateral já está visível e ele não faz nada.
+ */
+.icon-btn.header__menu { display: none; }
 
 .header__title { min-width: 0; }
 .header__title h1 { font-size: 19px; }
 .header__title p { font-size: 12px; color: var(--text-mute); }
 
+.header__spacer { flex: 1; min-width: 0; }
+
 .search {
-  margin-left: auto;
   position: relative;
   width: min(340px, 34vw);
+  flex: none;
 }
+.search[hidden] { display: none; }
 .search svg {
   position: absolute;
   left: 13px;
@@ -2330,6 +2352,41 @@ html[data-theme="dark"] .badge--cake { color: var(--secondary); }
   text-transform: uppercase; color: var(--text-mute);
 }
 
+/* ---------- Arquivados: recolhidos por padrão ---------- */
+.arquivados {
+  grid-column: 1 / -1;
+  margin-top: var(--sp-2);
+}
+.arquivados__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px var(--sp-4);
+  border: 1px dashed var(--border);
+  border-radius: var(--r-md);
+  background: var(--card);
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all var(--fast) var(--ease);
+}
+.arquivados__toggle:hover { border-color: var(--text-mute); color: var(--primary); }
+.arquivados__toggle svg { width: 15px; height: 15px; flex: none; }
+.arquivados__seta {
+  margin-left: auto;
+  transition: transform var(--base) var(--ease);
+}
+.arquivados.is-open .arquivados__seta { transform: rotate(180deg); }
+.arquivados__conta {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: var(--r-full);
+  background: var(--surface-2);
+  color: var(--text-mute);
+}
+
 /* ---------- Confirmação de leitura ---------- */
 .read {
   display: inline-flex;
@@ -3051,7 +3108,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
   body.nav-open .sidebar { transform: translateX(0); }
   body.nav-open .backdrop-mobile { display: block; opacity: 1; }
 
-  .header__menu { display: grid; }
+  .icon-btn.header__menu { display: grid; }
   .kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-3); }
   .kpi { padding: var(--sp-4); }
   .kpi__value { font-size: 26px; }
@@ -3065,7 +3122,8 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
   .header { padding: 0 var(--sp-4); gap: var(--sp-2); }
   .header__title { display: none; }
-  .search { margin-left: 0; width: 100%; }
+  .search { width: 100%; flex: 1; }
+  .header__spacer { display: none; }
   .search input { height: 40px; }
   .sync__text { display: none; }
   .sync { padding: 0 12px; }
@@ -3363,11 +3421,6 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
         <span class="nav__label" data-edit-only>Gestão</span>
 
-        <button class="nav__item" data-view="admin" data-edit-only>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
-          Administração
-        </button>
-
         <button class="nav__item" data-view="usuarios" data-admin-only>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><path d="M12 15v2"/></svg>
           Contas de acesso
@@ -3395,7 +3448,9 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
           <p><span id="today">—</span> · <span id="headerSubtitle">Quem está disponível para a equipe agora</span></p>
         </div>
 
-        <div class="search">
+        <div class="header__spacer"></div>
+
+        <div class="search" id="searchBox">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="search" type="search" placeholder="Buscar por nome, cargo, equipe…  (tecle /)" aria-label="Buscar colaborador">
         </div>
@@ -3426,9 +3481,9 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
               <span id="userEmail">—</span>
               <span class="user__role" id="userRole">—</span>
             </div>
-            <button class="menu-item" data-menu="admin" role="menuitem" data-edit-only>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-              Administração
+            <button class="menu-item" data-menu="diagnose" role="menuitem" data-admin-only>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 20h.01"/><path d="M12 4v4"/></svg>
+              Testar conexão
             </button>
             <button class="menu-item" data-menu="password" role="menuitem">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -3546,7 +3601,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
             <div class="table-wrap__head">
               <div>
                 <h3>Todos os colaboradores</h3>
-                <p class="muted" style="font-size:12.5px">Ordenado por quem retorna primeiro.</p>
+                <p class="muted" style="font-size:12.5px">Em ordem alfabética.</p>
               </div>
               <button class="btn btn--ghost btn--sm" data-action="refresh">Atualizar</button>
             </div>
@@ -3649,99 +3704,6 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
           </div>
 
           <div class="shortcuts" id="linkGrid"></div>
-        </section>
-
-        <!-- ========== Administração ========== -->
-        <section class="view" id="view-admin">
-          <div class="section-head">
-            <div>
-              <h1>Administração</h1>
-              <p>Tudo o que altera os dados acontece aqui.</p>
-            </div>
-          </div>
-
-          <div class="admin-grid">
-            <button class="admin-card" data-action="new-notice">
-              <span class="admin-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l3.5 4.5a1 1 0 0 0 1.8-.6V6.1a1 1 0 0 0-1.8-.6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8a4 4 0 0 1 0 8"/></svg>
-              </span>
-              <span class="admin-card__title">Publicar comunicado</span><span class="admin-card__text">Avisos com prioridade alta, média ou baixa.</span>
-            </button>
-
-            <button class="admin-card" data-action="users" data-admin-only>
-              <span class="admin-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </span>
-              <span class="admin-card__title">Contas de acesso</span><span class="admin-card__text">Quem entra no painel, com qual senha e qual permissão.</span>
-            </button>
-
-            <button class="admin-card" data-action="import">
-              <span class="admin-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21V9"/><path d="m7 13 5-5 5 5"/><path d="M4 4h16"/></svg>
-              </span>
-              <span class="admin-card__title">Importar do Excel</span><span class="admin-card__text">Suba uma planilha .xlsx ou .csv com a equipe.</span>
-            </button>
-
-            <button class="admin-card" data-action="new-meeting">
-              <span class="admin-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-              </span>
-              <span class="admin-card__title">Agendar reunião</span><span class="admin-card__text">Com controle de conflito de horário da equipe.</span>
-            </button>
-
-            <button class="admin-card" data-action="new-link">
-              <span class="admin-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
-              </span>
-              <span class="admin-card__title">Adicionar atalho</span><span class="admin-card__text">Links de acesso rápido para toda a equipe.</span>
-            </button>
-
-            <button class="admin-card" data-action="categories">
-              <span class="admin-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 3h7l11 11-7 7L3 10z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
-              </span>
-              <span class="admin-card__title">Categorias de atalho</span><span class="admin-card__text">Crie, renomeie, troque a cor e o ícone.</span>
-            </button>
-
-            <button class="admin-card" data-action="diagnose">
-              <span class="admin-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 20h.01"/><path d="M12 4v4"/></svg>
-              </span>
-              <span class="admin-card__title">Testar conexão</span><span class="admin-card__text">Veja o que o servidor está devolvendo agora.</span>
-            </button>
-
-            <button class="admin-card" data-action="export-excel">
-              <span class="admin-card__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-              </span>
-              <span class="admin-card__title">Exportar relatório</span><span class="admin-card__text">Baixe a equipe filtrada em Excel, CSV ou PDF.</span>
-            </button>
-          </div>
-
-          <div class="table-wrap">
-            <div class="table-wrap__head">
-              <div>
-                <h3>Colaboradores</h3>
-                <p class="muted" style="font-size:12.5px">Alterar status, editar cadastro, definir substituto ou excluir.</p>
-              </div>
-
-            </div>
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Colaborador</th>
-                    <th>Departamento</th>
-                    <th>Status</th>
-                    <th>Retorno</th>
-                    <th>Responde por ele(a)</th>
-                    <th style="text-align:right">Ações</th>
-                  </tr>
-                </thead>
-                <tbody id="adminTableBody2"></tbody>
-              </table>
-            </div>
-          </div>
         </section>
 
         <!-- ========== Contas de acesso ========== -->
@@ -4798,6 +4760,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
   const approveUser = (id, papel, colaborador_id) =>
     call("users.approve", { id, papel, colaborador_id: colaborador_id || null });
   const rejectUser = (id) => call("users.reject", { id });
+  const resendConfirmation = (id) => call("users.resendConfirmation", { id });
   const loadMyProfile = () => call("users.me");
   const changeMyPassword = (senhaAtual, novaSenha) => call("users.changePassword", { senhaAtual, novaSenha });
 
@@ -4925,6 +4888,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     envelope: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 8 10 6 10-6"/><circle cx="19" cy="6" r="3" fill="currentColor" stroke="none"/>',
     chat: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/>',
     send: '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
+    chevron: '<path d="m6 9 6 6 6-6"/>',
     crown: '<path d="M3 18h18"/><path d="M4 8l4 3 4-6 4 6 4-3-2 8H6z"/>',
     move: '<circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/>',
     bell: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
@@ -5256,7 +5220,11 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     const [pCor, pSoft, pNome] = PAPEL_BADGE[conta.papel] || PAPEL_BADGE.leitor;
     const papelBadge = `<span class="badge" style="--status-color:${pCor};--status-soft:${pSoft}"><span class="badge__dot"></span>${pNome}</span>`;
     const pendente = conta.pendente || conta.aprovado_em === null;
-    const situacao = pendente
+    // Cadastro só entra na fila de aprovação depois de confirmar o e-mail.
+    const semConfirmar = pendente && conta.emailConfirmado === false;
+    const situacao = semConfirmar
+      ? `<span class="badge" style="--status-color:var(--danger);--status-soft:var(--danger-soft)"><span class="badge__dot"></span>E-mail não confirmado</span>`
+      : pendente
       ? `<span class="badge" style="--status-color:var(--warning);--status-soft:var(--warning-soft)"><span class="badge__dot"></span>Aguardando aprovação</span>`
       : conta.ativo
         ? `<span class="badge" style="--status-color:var(--success);--status-soft:var(--success-soft)"><span class="badge__dot"></span>Ativa</span>`
@@ -5265,10 +5233,10 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     // Cadastro pendente não tem papel ainda: quem aprova é que escolhe.
     if (pendente) {
       return `
-      <tr data-id="${escapeHtml(conta.id)}" style="background:var(--warning-soft)">
+      <tr data-id="${escapeHtml(conta.id)}" style="background:${semConfirmar ? "var(--danger-soft)" : "var(--warning-soft)"}">
         <td>
           <div class="td-person">
-            <div class="avatar avatar--xs" style="--status-color:var(--warning)">${initials(conta.nome || conta.email)}</div>
+            <div class="avatar avatar--xs" style="--status-color:${semConfirmar ? "var(--danger)" : "var(--warning)"}">${initials(conta.nome || conta.email)}</div>
             <div>
               <strong>${escapeHtml(conta.nome || "Sem nome")}</strong>
               <span>${escapeHtml(conta.email)}</span>
@@ -5279,15 +5247,20 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         <td>${situacao}</td>
         <td>
           <span style="font-size:12px">Pediu ${escapeHtml(timeAgo(conta.criado_em).toLowerCase())}</span>
-          ${conta.emailConfirmado === false
-            ? '<br><span style="font-size:11px;color:var(--danger)">e-mail não confirmado</span>'
+          ${semConfirmar
+            ? '<br><span style="font-size:11px;color:var(--danger)">não clicou no link do e-mail</span>'
             : ""}
         </td>
         <td>
           <div class="td-actions">
+            ${semConfirmar ? `
+            <button class="btn btn--ghost btn--sm" data-action="resend-user" data-id="${escapeHtml(conta.id)}"
+                    title="Reenviar o e-mail de confirmação">
+              ${icon("mail", 14)} Reenviar
+            </button>` : `
             <button class="btn btn--primary btn--sm" data-action="approve-user" data-id="${escapeHtml(conta.id)}">
               ${icon("check", 14)} Aprovar
-            </button>
+            </button>`}
             <button class="btn btn--ghost btn--sm" data-action="reject-user" data-id="${escapeHtml(conta.id)}" title="Recusar e apagar o cadastro">
               ${icon("ban", 14)}
             </button>
@@ -5389,6 +5362,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
   const meetingModeMeta = (mode) => MODE_META[mode] || MODE_META["Presencial"];
 
   const RECURRENCE_LABEL = {
+    diaria: "diária",
     semanal: "semanal",
     quinzenal: "quinzenal",
     mensal: "mensal"
@@ -6385,6 +6359,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         <label class="field__label" for="m-recorrencia">Repetir</label>
         <select id="m-recorrencia" name="recorrencia">
           <option value="">Não repete</option>
+          <option value="diaria">Todo dia</option>
           <option value="semanal">Toda semana</option>
           <option value="quinzenal">A cada duas semanas</option>
           <option value="mensal">Todo mês, no mesmo dia</option>
@@ -6459,10 +6434,12 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         ateField.style.display = repete ? "" : "none";
         const campoAte = container.querySelector("#m-ate");
         if (repete && !campoAte.value) {
-          // Sugere três meses de horizonte — dá para encurtar ou esticar.
+          // Horizonte sugerido conforme a cadência: três meses de reunião
+          // diária dariam noventa encontros de uma vez.
           const base = container.querySelector("#m-data").value;
           const partida = base ? new Date(`${base}T12:00:00`) : new Date();
-          partida.setMonth(partida.getMonth() + 3);
+          if (recorrencia.value === "diaria") partida.setDate(partida.getDate() + 14);
+          else partida.setMonth(partida.getMonth() + 3);
           campoAte.value = toInputDate(partida);
         }
       };
@@ -6852,11 +6829,19 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     html += active.map((item, index) => noticeCard(item, index, admin, false, total)).join("");
 
     if (archived.length) {
+      const aberto = state.arquivadosAbertos;
       html += `
-      <div class="notices__pinned" style="margin-top:8px">
-        <span class="eyebrow" style="display:block;margin-bottom:12px">Arquivados · ${archived.length}</span>
-      </div>`;
-      html += archived.map((item, index) => noticeCard(item, index, admin, true, total)).join("");
+      <div class="arquivados ${aberto ? "is-open" : ""}">
+        <button class="arquivados__toggle" data-action="toggle-arquivados">
+          ${icon("book", 15)}
+          Comunicados arquivados
+          <span class="arquivados__conta">${archived.length}</span>
+          <span class="arquivados__seta">${icon("chevron", 15)}</span>
+        </button>
+      </div>
+      ${aberto
+        ? archived.map((item, index) => noticeCard(item, index, admin, true, total)).join("")
+        : ""}`;
     }
     grid.innerHTML = html;
   }
@@ -7090,7 +7075,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
   // ---------- Organograma ----------
   const ORG_RAIZ = "Editora Inspire";
-  const ORG_MAX_PESSOAS = 6;
+  const ORG_MAX_PESSOAS = 14;
 
   /**
    * Monta a árvore. Os departamentos vêm das fichas da equipe; a tabela do
@@ -7336,6 +7321,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     usuariosEm: 0,
     agendaTab: "",
     seriesAbertas: new Set(),
+    arquivadosAbertos: false,
     avisos: [],
     organograma: []
   };
@@ -7352,7 +7338,6 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     reunioes:   ["Reuniões", "Agenda da equipe, sem conflito de horário"],
     organograma:["Organograma", "Como os departamentos se organizam"],
     atalhos:    ["Atalhos", "Links que a equipe usa todo dia"],
-    admin:      ["Administração", "Cadastros, importação e relatórios"],
     usuarios:   ["Contas de acesso", "Quem entra no painel e com qual permissão"]
   };
 
@@ -7754,11 +7739,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     document.getElementById("navCountNotices").textContent = splitNotices(state.announcements).active.length;
     document.getElementById("navCountLinks").textContent = state.links.length;
     document.getElementById("navCountMeetings").textContent = upcomingMeetings(state.meetings).length;
-    const pendentes = state.users.filter((c) => c.pendente).length;
-    const contaUsers = document.getElementById("navCountUsers");
-    contaUsers.textContent = pendentes ? `${pendentes} novo${pendentes === 1 ? "" : "s"}` : (state.users.length || "—");
-    contaUsers.style.background = pendentes ? "var(--warning)" : "";
-    contaUsers.style.color = pendentes ? "#3D2F10" : "";
+    atualizarSeloContas();
 
     document.getElementById("kpis").innerHTML = renderKPIs(state.employees, state.kpiFilter);
     document.getElementById("chips").innerHTML = renderChips(state.employees, state.statusFilter);
@@ -7791,9 +7772,12 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     document.getElementById("resultCount").innerHTML =
       `Mostrando <strong>${filtered.length}</strong> de <strong>${state.employees.length}</strong> colaboradores`;
 
-    const rows = sortEmployees(state.employees).map((employee) => adminRow(employee, admin)).join("");
-    document.getElementById("adminTableBody").innerHTML = rows;
-    document.getElementById("adminTableBody2").innerHTML = rows;
+    // A tabela da Equipe é um catálogo: ordem alfabética, e não por quem
+    // retorna primeiro — essa ordenação é do painel de Visão geral.
+    document.getElementById("adminTableBody").innerHTML = [...state.employees]
+      .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
+      .map((employee) => adminRow(employee, admin))
+      .join("");
 
     renderAreaChips(state.announcements, state.areaFilter);
     renderNoticesSection(state.announcements, state.employees, admin, state.areaFilter);
@@ -7810,6 +7794,27 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     }
   }
 
+  /**
+   * Só conta quem já confirmou o e-mail: cadastro sem confirmação ainda não
+   * pede decisão do administrador, e aparecer como "novo" cobraria uma ação
+   * que o servidor vai recusar.
+   */
+  const prontosParaAprovar = () =>
+    state.users.filter((c) => c.pendente && c.emailConfirmado !== false).length;
+
+  const semConfirmarEmail = () =>
+    state.users.filter((c) => c.pendente && c.emailConfirmado === false).length;
+
+  function atualizarSeloContas() {
+    const n = prontosParaAprovar();
+    const selo = document.getElementById("navCountUsers");
+    if (!selo) return n;
+    selo.textContent = n ? `${n} novo${n === 1 ? "" : "s"}` : (state.users.length || "—");
+    selo.style.background = n ? "var(--warning)" : "";
+    selo.style.color = n ? "#3D2F10" : "";
+    return n;
+  }
+
   function renderUserTable() {
     const body = document.getElementById("userTableBody");
     if (!body) return;
@@ -7819,11 +7824,15 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     }
     body.innerHTML = state.users.map((conta) => userRow(conta, state.perfil?.id)).join("");
 
-    const pendentes = state.users.filter((c) => c.pendente).length;
     const cabecalho = document.querySelector("#view-usuarios .table-wrap__head p");
     if (cabecalho) {
-      cabecalho.textContent = pendentes
-        ? `${pendentes} cadastro${pendentes === 1 ? "" : "s"} esperando sua aprovação — aparece${pendentes === 1 ? "" : "m"} no topo da lista.`
+      const prontos = prontosParaAprovar();
+      const semEmail = semConfirmarEmail();
+      const partes = [];
+      if (prontos) partes.push(`${prontos} cadastro${prontos === 1 ? "" : "s"} esperando sua aprovação`);
+      if (semEmail) partes.push(`${semEmail} ainda não confirmou o e-mail`);
+      cabecalho.textContent = partes.length
+        ? partes.join(" · ") + "."
         : "Desativar bloqueia o login sem apagar o histórico da pessoa.";
     }
   }
@@ -7840,11 +7849,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       const { items } = await loadUsers();
       state.users = items || [];
       state.usuariosEm = Date.now();
-      const pendentes = state.users.filter((c) => c.pendente).length;
-      const contaUsers = document.getElementById("navCountUsers");
-      contaUsers.textContent = pendentes ? `${pendentes} novo${pendentes === 1 ? "" : "s"}` : state.users.length;
-      contaUsers.style.background = pendentes ? "var(--warning)" : "";
-      contaUsers.style.color = pendentes ? "#3D2F10" : "";
+      const pendentes = atualizarSeloContas();
       renderUserTable();
       if (pendentes && !silent) {
         Toast.info(`${pendentes} cadastro${pendentes === 1 ? "" : "s"} esperando aprovação.`);
@@ -7854,8 +7859,23 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     }
   }
 
+  // A busca filtra a grade da Visão geral e os Atalhos. Nas outras telas ela
+  // não fazia nada — um campo que aceita texto e ignora é pior que campo nenhum.
+  const VIEWS_COM_BUSCA = new Set(["dashboard", "atalhos"]);
+
   function switchView(view) {
     state.view = view;
+
+    const busca = document.getElementById("searchBox");
+    if (busca) {
+      const vale = VIEWS_COM_BUSCA.has(view);
+      busca.hidden = !vale;
+      if (!vale && state.search) {
+        state.search = "";
+        document.getElementById("search").value = "";
+      }
+    }
+
     document.querySelectorAll(".view").forEach((section) => {
       section.classList.toggle("is-active", section.id === `view-${view}`);
     });
@@ -8998,8 +9018,8 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       ${conta.emailConfirmado === false ? `
       <div class="serie-note" style="background:var(--danger-soft);border-left-color:var(--danger);margin-bottom:18px">
         ${icon("alert", 15)}
-        <span>Esta pessoa ainda não clicou no link de confirmação enviado por e-mail.
-        Aprovar agora funciona, mas você não tem prova de que o endereço é dela.</span>
+        <span>Esta pessoa ainda não confirmou o e-mail. O servidor vai recusar a aprovação —
+        reenvie a confirmação e aprove depois que ela clicar no link.</span>
       </div>` : ""}
 
       <form class="form-grid" id="approveForm" novalidate>
@@ -9049,6 +9069,19 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         });
       }
     });
+  }
+
+  async function reenviarConfirmacao(id) {
+    const conta = state.users.find((item) => String(item.id) === String(id));
+    if (!conta) return;
+    try {
+      await resendConfirmation(id);
+      Toast.success(`Confirmação reenviada para ${conta.email}. A conta entra na fila de aprovação depois que a pessoa clicar no link.`);
+    } catch (error) {
+      Toast.error(friendlyMessage(error));
+      // Pode ter confirmado nesse meio-tempo: recarrega para a linha se ajustar.
+      await carregarUsuarios(true, true);
+    }
   }
 
   async function rejectUserAccount(id) {
@@ -9524,7 +9557,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       if (!item) return;
       userMenu.classList.remove("is-open");
       const menu = item.dataset.menu;
-      if (menu === "admin") switchView("admin");
+      if (menu === "diagnose") openDiagnostics();
       if (menu === "password") openMyPassword();
       if (menu === "refresh") sync();
       if (menu === "export-pdf") exportPDF();
@@ -9633,6 +9666,10 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         case "new-notice": openNoticeForm(); break;
         case "open-notice": abrirComunicado(id); break;
         case "notice-comments": openComments(id); break;
+        case "toggle-arquivados":
+          state.arquivadosAbertos = !state.arquivadosAbertos;
+          render();
+          break;
         case "notice-readers": openReaders(id); break;
         case "edit-notice": openNoticeForm(state.announcements.find((item) => String(item.id) === String(id))); break;
         case "delete-notice": await removeNotice(id); break;
@@ -9664,6 +9701,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
           break;
         }
         case "reject-user": await rejectUserAccount(id); break;
+        case "resend-user": await reenviarConfirmacao(id); break;
         case "refresh-users": await carregarUsuarios(false, true); Toast.success("Contas atualizadas."); break;
 
         case "import": document.getElementById("importInput").click(); break;
