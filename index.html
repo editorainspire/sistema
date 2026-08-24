@@ -2917,6 +2917,79 @@ body.can-edit .org-card--movel:hover { transform: translateY(-2px); box-shadow: 
   .org-card__grip { opacity: 1; }
 }
 
+/* ---------- Busca dentro da agenda ---------- */
+.agenda-busca {
+  position: relative;
+  margin-bottom: var(--sp-4);
+}
+.agenda-busca > svg {
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  width: 16px; height: 16px;
+  color: var(--text-mute);
+  pointer-events: none;
+}
+.agenda-busca input {
+  width: 100%;
+  height: 44px;
+  padding: 0 44px 0 40px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+.agenda-busca input::placeholder { color: var(--text-mute); }
+.agenda-busca input:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 4px var(--secondary-soft);
+}
+.agenda-busca__limpar {
+  position: absolute;
+  right: 8px; top: 50%;
+  transform: translateY(-50%);
+  width: 28px; height: 28px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: var(--text-mute);
+  transition: all var(--fast) var(--ease);
+}
+.agenda-busca__limpar svg { width: 14px; height: 14px; }
+.agenda-busca__limpar:hover { background: var(--surface-2); color: var(--primary); }
+.agenda-busca__limpar[hidden] { display: none; }
+
+.busca-grupo { margin-bottom: var(--sp-6); }
+.busca-grupo__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--sp-3);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.busca-grupo__nome { font-size: 12.5px; font-weight: 600; color: var(--primary); }
+.busca-grupo__conta {
+  font-size: 10.5px; font-weight: 600;
+  padding: 1px 8px;
+  border-radius: var(--r-full);
+  background: var(--grupo-soft, var(--surface-2));
+  color: var(--grupo-cor, var(--text-mute));
+}
+.busca-grupo__ir { margin-left: auto; font-size: 11.5px; color: var(--text-mute); }
+
+.busca-hit { cursor: pointer; }
+.busca-hit .meet { transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+.busca-hit:hover .meet { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/* Realce de quem foi aberto pela busca, para o olho achar na lista. */
+.meet.is-focada {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px var(--secondary-soft);
+}
+
 /* ---------- Abas ---------- */
 .tabs {
   display: flex;
@@ -3640,6 +3713,16 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
                 Agendar reunião
               </button>
             </div>
+
+          <div class="agenda-busca">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="meetingSearch" type="search" autocomplete="off"
+                   placeholder="Buscar em todas as abas: título, pauta, local, participante…"
+                   aria-label="Buscar reunião">
+            <button class="agenda-busca__limpar" id="meetingSearchClear" hidden aria-label="Limpar busca">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
 
           <div class="agenda" id="agenda"></div>
         </section>
@@ -5326,7 +5409,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
   const meetingModeMeta = (mode) => MODE_META[mode] || MODE_META["Presencial"];
 
   const RECURRENCE_LABEL = {
-    diaria: "diária",
+    diaria: "diária, em dias úteis",
     semanal: "semanal",
     quinzenal: "quinzenal",
     mensal: "mensal"
@@ -6323,7 +6406,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         <label class="field__label" for="m-recorrencia">Repetir</label>
         <select id="m-recorrencia" name="recorrencia">
           <option value="">Não repete</option>
-          <option value="diaria">Todo dia</option>
+          <option value="diaria">Todo dia útil (segunda a sexta)</option>
           <option value="semanal">Toda semana</option>
           <option value="quinzenal">A cada duas semanas</option>
           <option value="mensal">Todo mês, no mesmo dia</option>
@@ -6976,9 +7059,91 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     </article>`;
   }
 
+  /**
+   * Uma reunião casa com a busca por qualquer campo que a pessoa lembraria:
+   * título, pauta, ata, local, quem criou, convidados de fora, e o nome dos
+   * participantes — que não estão na reunião, e sim na ficha de cada um.
+   */
+  function reuniaoCasa(meeting, termo, employees) {
+    const nomes = meetingParticipants(meeting)
+      .map((id) => employees.find((e) => String(e.id) === String(id))?.nome || "")
+      .join(" ");
+
+    const palheiro = slugify([
+      meeting.titulo, meeting.pauta, meeting.ata, meeting.local, meeting.link,
+      meeting.criadoPor, meeting.externos, meeting.modo, meeting.status,
+      nomes, formatDate(meeting.data), agendaDayLabel(meeting.data)
+    ].join(" "));
+
+    return palheiro.includes(termo);
+  }
+
+  /**
+   * Resultados repartidos pelas mesmas quatro abas da agenda, para o clique
+   * saber para onde levar. Em Recorrentes o resultado é a série, não cada
+   * ocorrência — senão uma reunião diária devolveria oitenta linhas iguais.
+   */
+  function renderBuscaAgenda(meetings, employees, admin, digitado) {
+    const { passadas, hoje: doDia, futuras, series } = abasDaAgenda(meetings);
+    // A comparação é feita sem acento dos dois lados: quem digita "auditorio"
+    // precisa achar "Auditório", e quem digita com acento também.
+    const termo = slugify(digitado);
+    const casa = (m) => reuniaoCasa(m, termo, employees);
+
+    const seriesCasadas = [...series.entries()]
+      .filter(([, ocorrencias]) => ocorrencias.some(casa))
+      .sort((a, b) => String(a[1][0].data).localeCompare(String(b[1][0].data)));
+
+    const grupos = [
+      { chave: "hoje", nome: "Hoje", cor: "var(--success)", soft: "var(--success-soft)", itens: doDia.filter(casa) },
+      { chave: "futuras", nome: "Próximas", cor: "var(--info)", soft: "var(--info-soft)", itens: futuras.filter(casa) },
+      { chave: "recorrentes", nome: "Recorrentes", cor: "var(--purple)", soft: "var(--purple-soft)", series: seriesCasadas },
+      { chave: "passadas", nome: "Já aconteceram", cor: "var(--text-mute)", soft: "var(--gray)", itens: passadas.filter(casa) }
+    ].filter((g) => (g.itens || g.series || []).length);
+
+    const total = grupos.reduce((soma, g) => soma + (g.itens || g.series).length, 0);
+
+    if (!total) {
+      return emptyState({
+        title: "Nenhuma reunião encontrada",
+        text: `Nada casa com "${digitado}" em nenhuma das abas. Tente outra palavra do título, da pauta ou o nome de quem participa.`,
+        iconName: "search"
+      });
+    }
+
+    const envolver = (aba, id, conteudo) =>
+      `<div class="busca-hit" data-ir-reuniao="${escapeHtml(id)}" data-ir-aba="${aba}">${conteudo}</div>`;
+
+    return grupos.map((g) => {
+      const quantos = (g.itens || g.series).length;
+      const corpo = g.series
+        ? g.series.map(([serieId, ocorrencias]) => {
+            const alvo = ocorrencias.find(casa) || ocorrencias[0];
+            return envolver("recorrentes", serieId, meetingRow(alvo, employees, false));
+          }).join("")
+        : g.itens.map((m) => envolver(g.chave, m.id, meetingRow(m, employees, admin))).join("");
+
+      return `
+      <section class="busca-grupo">
+        <div class="busca-grupo__head" style="--grupo-cor:${g.cor};--grupo-soft:${g.soft}">
+          <span class="busca-grupo__nome">${escapeHtml(g.nome)}</span>
+          <span class="busca-grupo__conta">${quantos}</span>
+          <span class="busca-grupo__ir">clique para abrir na aba</span>
+        </div>
+        <div class="agenda__items">${corpo}</div>
+      </section>`;
+    }).join("");
+  }
+
   function renderAgenda(meetings, employees, admin) {
     const container = document.getElementById("agenda");
     if (!container) return;
+
+    const termo = slugify(state.buscaReuniao || "");
+    if (termo) {
+      container.innerHTML = renderBuscaAgenda(meetings, employees, admin, state.buscaReuniao.trim());
+      return;
+    }
 
     const { passadas, hoje: doDia, futuras, series } = abasDaAgenda(meetings);
 
@@ -7285,6 +7450,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     usuariosEm: 0,
     agendaTab: "",
     seriesAbertas: new Set(),
+    buscaReuniao: "",
     arquivadosAbertos: false,
     avisos: [],
     organograma: []
@@ -7831,6 +7997,16 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
   function switchView(view) {
     state.view = view;
+
+    // Sair de Reuniões zera a busca da agenda: voltar depois e encontrar a
+    // tela filtrada por algo digitado há dez minutos confunde.
+    if (state.view !== "reunioes" && state.buscaReuniao) {
+      state.buscaReuniao = "";
+      const campo = document.getElementById("meetingSearch");
+      if (campo) campo.value = "";
+      const limpar = document.getElementById("meetingSearchClear");
+      if (limpar) limpar.hidden = true;
+    }
 
     const busca = document.getElementById("searchBox");
     if (busca) {
@@ -8734,6 +8910,24 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
             return;
           }
 
+          // A diária pula sábado e domingo, então uma data de fim de semana
+          // não vira reunião nenhuma. Melhor avisar antes de a pessoa achar
+          // que o sistema ignorou o que ela escolheu.
+          if (data.recorrencia === "diaria") {
+            const diaEscolhido = parseDate(data.data)?.getDay();
+            if (diaEscolhido === 0 || diaEscolhido === 6) {
+              const segue = await Modal.confirm({
+                title: "A data cai no fim de semana",
+                text: `A repetição diária acontece só em dias úteis, então a série
+                       vai começar na segunda-feira seguinte, não em
+                       <strong>${escapeHtml(formatDate(data.data))}</strong>.`,
+                confirmLabel: "Pode começar na segunda",
+                danger: false
+              });
+              if (!segue) { openMeetingForm(meeting); return; }
+            }
+          }
+
           const button = event.currentTarget;
           button.disabled = true;
           button.innerHTML = '<span class="spinner"></span> Salvando…';
@@ -8789,6 +8983,39 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     } catch (error) {
       Toast.error(friendlyMessage(error));
     }
+  }
+
+  /**
+   * Sai da busca, abre a aba onde a reunião mora e a destaca por um instante —
+   * sem isso a pessoa cairia numa lista de oitenta linhas sem saber qual era.
+   */
+  function abrirReuniaoNaAba(aba, id) {
+    state.agendaTab = aba || "hoje";
+    state.buscaReuniao = "";
+
+    const campo = document.getElementById("meetingSearch");
+    if (campo) campo.value = "";
+    const limpar = document.getElementById("meetingSearchClear");
+    if (limpar) limpar.hidden = true;
+
+    // Série recolhida esconderia a ocorrência procurada.
+    if (aba === "recorrentes" && id) state.seriesAbertas.add(id);
+
+    renderAgenda(state.meetings, state.employees, state.podeEditar);
+
+    requestAnimationFrame(() => {
+      const alvo = document.querySelector(
+        aba === "recorrentes"
+          ? `#agenda [data-serie="${CSS.escape(id)}"]`
+          : `#agenda .meet[data-id="${CSS.escape(id)}"]`
+      );
+      if (!alvo) return;
+      alvo.scrollIntoView({ behavior: "smooth", block: "center" });
+      const cartao = alvo.classList.contains("meet") ? alvo : alvo.querySelector(".meet");
+      if (!cartao) return;
+      cartao.classList.add("is-focada");
+      setTimeout(() => cartao.classList.remove("is-focada"), 2600);
+    });
   }
 
   async function removeSerieInteira(serieId) {
@@ -9563,9 +9790,39 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     // Abas da agenda: redesenha só a agenda, não a tela inteira.
     document.getElementById("agenda").addEventListener("click", (event) => {
       const aba = event.target.closest("[data-agenda-tab]");
-      if (!aba) return;
-      state.agendaTab = aba.dataset.agendaTab;
+      if (aba) {
+        state.agendaTab = aba.dataset.agendaTab;
+        renderAgenda(state.meetings, state.employees, state.podeEditar);
+        return;
+      }
+
+      // Resultado da busca: leva para a aba de origem e destaca a reunião.
+      // Os botões de editar e excluir do próprio cartão continuam valendo.
+      const hit = event.target.closest("[data-ir-reuniao]");
+      if (hit && !event.target.closest("[data-action]")) {
+        abrirReuniaoNaAba(hit.dataset.irAba, hit.dataset.irReuniao);
+      }
+    });
+
+    const campoReuniao = document.getElementById("meetingSearch");
+    const limparReuniao = document.getElementById("meetingSearchClear");
+
+    campoReuniao.addEventListener("input", debounce(() => {
+      state.buscaReuniao = campoReuniao.value;
+      limparReuniao.hidden = !campoReuniao.value;
       renderAgenda(state.meetings, state.employees, state.podeEditar);
+    }, 200));
+
+    campoReuniao.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") limparReuniao.click();
+    });
+
+    limparReuniao.addEventListener("click", () => {
+      campoReuniao.value = "";
+      state.buscaReuniao = "";
+      limparReuniao.hidden = true;
+      renderAgenda(state.meetings, state.employees, state.podeEditar);
+      campoReuniao.focus();
     });
 
     document.getElementById("linkChips").addEventListener("click", (event) => {
