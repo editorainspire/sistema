@@ -3806,6 +3806,7 @@ a.anexo-chip:hover { border-color: var(--secondary); }
   .task-detail__people { grid-template-columns: 1fr; }
   .task-search { max-width: none; }
 }
+.emp__row--agendada { color: var(--secondary); font-weight: 500; }
 </style>
 
   <script>
@@ -5371,7 +5372,19 @@ a.anexo-chip:hover { border-color: var(--secondary); }
       if (typeof historico === "string") {
         try { historico = JSON.parse(historico); } catch { historico = []; }
       }
-      return { ...e, historico: Array.isArray(historico) ? historico : [] };
+      // Ausência marcada para o futuro: até o dia da saída a pessoa segue
+      // presente. O status gravado fica em statusSalvo para os formulários.
+      const statusSalvo = e.status;
+      const hoje = isoLocal(new Date());
+      const agendado = !statusMeta(e.status).present && /^\d{4}-\d{2}-\d{2}/.test(e.dataSaida || "")
+        && String(e.dataSaida).slice(0, 10) > hoje;
+      return {
+        ...e,
+        historico: Array.isArray(historico) ? historico : [],
+        statusSalvo,
+        status: agendado ? "Presencial" : e.status,
+        ausenciaAgendada: agendado ? { status: statusSalvo, desde: e.dataSaida, ate: e.dataRetorno } : null
+      };
     });
   }
 
@@ -5734,6 +5747,7 @@ a.anexo-chip:hover { border-color: var(--secondary); }
     </div>` : `
     <div class="emp__absence">
       <div class="emp__row">${icon("check", 14)}<span>Disponível para a equipe hoje</span></div>
+      ${employee.ausenciaAgendada ? `<div class="emp__row emp__row--agendada">${icon("calendar", 14)}<span>${escapeHtml(employee.ausenciaAgendada.status)} a partir de</span><strong>${formatDateShort(employee.ausenciaAgendada.desde)}</strong></div>` : ""}
       ${employee.equipe ? `<div class="emp__row">${icon("users", 14)}<span>Equipe</span><strong>${escapeHtml(employee.equipe)}</strong></div>` : ""}
     </div>`;
 
@@ -6412,8 +6426,9 @@ a.anexo-chip:hover { border-color: var(--secondary); }
 
   function employeeFormBody(employee = {}, people = [], conta = null) {
     const value = (key) => escapeHtml(employee[key] || "");
+    const statusAtual = employee.statusSalvo || employee.status;
     const statusOptions = STATUS_LIST
-      .map((status) => `<option value="${status}" ${employee.status === status ? "selected" : ""}>${status}</option>`).join("");
+      .map((status) => `<option value="${status}" ${statusAtual === status ? "selected" : ""}>${status}</option>`).join("");
     const peopleOptions = people
       .filter((person) => person.id !== employee.id)
       .map((person) => `<option value="${escapeHtml(person.nome)}"></option>`).join("");
@@ -6596,8 +6611,9 @@ a.anexo-chip:hover { border-color: var(--secondary); }
   }
 
   function statusFormBody(employee, people = []) {
+    const statusAtual = employee.statusSalvo || employee.status;
     const statusOptions = STATUS_LIST
-      .map((status) => `<option value="${status}" ${employee.status === status ? "selected" : ""}>${status}</option>`).join("");
+      .map((status) => `<option value="${status}" ${statusAtual === status ? "selected" : ""}>${status}</option>`).join("");
     const peopleOptions = people
       .filter((person) => person.id !== employee.id)
       .map((person) => `<option value="${escapeHtml(person.nome)}"></option>`).join("");
@@ -8667,7 +8683,8 @@ a.anexo-chip:hover { border-color: var(--secondary); }
            <span class="my-status__hint">Sua conta ainda não tem ficha na equipe.</span>`;
     }
     if (barra) {
-      const retorno = eu && isAbsent(eu) && eu.dataRetorno ? ` · volta em ${formatDateShort(eu.dataRetorno)}` : "";
+      const retorno = eu && isAbsent(eu) && eu.dataRetorno ? ` · volta em ${formatDateShort(eu.dataRetorno)}`
+        : eu?.ausenciaAgendada ? ` · ${eu.ausenciaAgendada.status.toLowerCase()} a partir de ${formatDateShort(eu.ausenciaAgendada.desde)}` : "";
       barra.innerHTML = `
       <div class="hello">
         <div>
@@ -9920,7 +9937,7 @@ a.anexo-chip:hover { border-color: var(--secondary); }
               }
 
               const before = findEmployee(employee.id);
-              if (before && before.status !== data.status) {
+              if (before && (before.statusSalvo || before.status) !== data.status) {
                 data.historico = [...(before.historico || []), {
                   titulo: `Status alterado para ${data.status}`,
                   status: data.status,
@@ -9965,7 +9982,7 @@ a.anexo-chip:hover { border-color: var(--secondary); }
           button.innerHTML = '<span class="spinner"></span> Salvando…';
           try {
             const historico = [...(employee.historico || [])];
-            if (employee.status !== data.status) {
+            if ((employee.statusSalvo || employee.status) !== data.status) {
               historico.push({
                 titulo: `Status alterado para ${data.status}`,
                 status: data.status,
