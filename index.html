@@ -3744,7 +3744,69 @@ a.anexo-chip:hover { border-color: var(--secondary); }
 @media print {
   .bottom-nav, .search__results, .hello, .today-grid { display: none !important; }
 }
-  </style>
+  
+/* ---------- Tarefas ---------- */
+.today-card--wide { grid-column: 1 / -1; }
+.task-search { display: flex; align-items: center; gap: 8px; flex: 1; max-width: 340px; margin-right: auto;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-full); padding: 0 14px; height: 40px; color: var(--text-mute); }
+.task-search svg { width: 16px; height: 16px; flex: none; }
+.task-search input { border: 0; background: transparent; outline: 0; flex: 1; font: inherit; font-size: 14px; color: var(--text); min-width: 0; }
+#taskTabs { margin-bottom: var(--sp-4); }
+.task-group { margin-bottom: var(--sp-5); }
+.tasks { display: grid; gap: 8px; }
+.task { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 10px 14px; box-shadow: var(--shadow-xs); transition: border-color .15s, opacity .2s; }
+.task:hover { border-color: var(--secondary); }
+.task--compact { box-shadow: none; padding: 8px 10px; }
+.task__check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border-strong, #b9c4d0); background: transparent;
+  display: grid; place-items: center; color: transparent; flex: none; cursor: pointer; transition: all .15s; }
+.task__check:hover { border-color: var(--success); color: var(--success); }
+.task__check[aria-pressed="true"] { background: var(--success); border-color: var(--success); color: #fff; }
+.task__check svg { width: 14px; height: 14px; stroke-width: 3; }
+.task__check--lg { width: 34px; height: 34px; }
+.task__check--lg svg { width: 18px; height: 18px; }
+.task__main { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; display: grid; gap: 3px; font: inherit; color: inherit; }
+.task__title { font-size: 14px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; min-width: 0; }
+.task__prio { width: 8px; height: 8px; border-radius: 50%; background: var(--prio); flex: none; }
+.task__meta { font-size: 12px; color: var(--text-mute); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.task__meta b { font-weight: 600; color: var(--text-soft, var(--text)); }
+.task__comments { display: inline-flex; align-items: center; gap: 3px; }
+.task__comments svg { width: 12px; height: 12px; }
+.task__due { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; white-space: nowrap;
+  padding: 3px 9px; border-radius: var(--r-full); background: var(--surface-2, #eef2f6); color: var(--text-mute); flex: none; }
+.task__due svg { width: 12px; height: 12px; }
+.task__due.is-late { background: #fdecec; color: var(--danger); }
+.task__due.is-today { background: #fff4d6; color: #a86d00; }
+.task__due.is-soon { background: var(--primary-soft); color: var(--inspire); }
+.task.is-done { opacity: .6; }
+.task.is-done .task__title { text-decoration: line-through; }
+.nav__count.is-alert { background: var(--danger); color: #fff; }
+.task-detail { display: grid; gap: var(--sp-4); }
+.task-detail__head { display: flex; gap: 14px; align-items: flex-start; }
+.task-detail__title { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.task-detail__tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.task-detail__people { display: grid; grid-template-columns: 1fr 2fr; gap: var(--sp-4); padding: var(--sp-3) var(--sp-4); background: var(--surface-2, #f4f7fa); border-radius: var(--r-md); }
+.task-detail__people > div > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.person-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-full); padding: 3px 10px 3px 3px; }
+.task-detail__desc { white-space: pre-wrap; font-size: 14px; line-height: 1.6; }
+.task-detail__thread .thread { max-height: 260px; margin-top: 8px; }
+.people-pick { border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
+.people-pick__search { width: 100%; border: 0; border-bottom: 1px solid var(--border); padding: 10px 12px; font: inherit; font-size: 14px; outline: 0; background: transparent; color: var(--text); }
+.people-pick__list { max-height: 200px; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; padding: 6px; }
+.people-pick__item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--r-sm, 8px); cursor: pointer; font-size: 13px; min-width: 0; }
+.people-pick__item:hover { background: var(--primary-soft); }
+.people-pick__item[hidden] { display: none; }
+.people-pick__item input[type="checkbox"] { accent-color: var(--inspire); flex: none; width: 16px; height: 16px; min-height: 0; padding: 0; margin: 0; border: 0; box-shadow: none; appearance: auto; -webkit-appearance: checkbox; }
+.people-pick__item span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.people-pick__item:has(input:checked) { background: var(--primary-soft); font-weight: 600; }
+@media (max-width: 720px) {
+  .task { flex-wrap: wrap; }
+  .task__due { margin-left: 36px; }
+  .people-pick__list { grid-template-columns: 1fr; }
+  .task-detail__people { grid-template-columns: 1fr; }
+  .task-search { max-width: none; }
+}
+</style>
 
   <script>
     // ==========================================================================
@@ -3935,6 +3997,12 @@ a.anexo-chip:hover { border-color: var(--secondary); }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
           Reuniões
           <span class="nav__count" id="navCountMeetings">0</span>
+        </button>
+
+        <button class="nav__item" data-view="tarefas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg>
+          Tarefas
+          <span class="nav__count" id="navCountTasks">0</span>
         </button>
 
         <button class="nav__item" data-view="calendario">
@@ -4226,6 +4294,21 @@ a.anexo-chip:hover { border-color: var(--secondary); }
         </section>
 
         <!-- ========== Calendário da editora ========== -->
+        <section class="view" id="view-tarefas">
+          <div class="view-actions">
+            <label class="task-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="taskSearch" placeholder="Buscar tarefa ou pessoa…" autocomplete="off">
+            </label>
+            <button class="btn btn--primary" data-action="new-task">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Nova tarefa
+            </button>
+          </div>
+          <div class="tabs" role="tablist" id="taskTabs"></div>
+          <div id="taskList"></div>
+        </section>
+
         <section class="view" id="view-calendario">
           <div class="view-actions">
               <button class="btn btn--primary" data-action="new-event">
@@ -8139,6 +8222,9 @@ a.anexo-chip:hover { border-color: var(--secondary); }
     areaFilter: "",
     linkFolder: "",
     events: [],
+    tasks: [],
+    taskTab: "minhas",
+    taskSearch: "",
     eventFilter: "",
     calMes: null,
     agendaMes: null,
@@ -8166,6 +8252,7 @@ a.anexo-chip:hover { border-color: var(--secondary); }
     equipe:     ["Equipe", "Todos os colaboradores cadastrados"],
     comunicados:["Comunicados", "Avisos internos da Editora Inspire"],
     reunioes:   ["Reuniões", "Agenda da equipe, sem conflito de horário"],
+    tarefas:    ["Tarefas", "Quem passou, para quem e o que já foi feito"],
     calendario: ["Calendário", "Lançamentos, eventos e datas"],
     organograma:["Organograma", "Como os departamentos se organizam"],
     atalhos:    ["Atalhos", "Links que a equipe usa todo dia"],
@@ -8398,7 +8485,7 @@ a.anexo-chip:hover { border-color: var(--secondary); }
       // Perfil e dados na mesma requisição: o login abre o painel de uma vez.
       const { resultado } = await loadPainel([
         "users.me", "employees.list", "announcements.list", "announcements.audience",
-        "categories.list", "links.list", "meetings.list", "notifications.list", "org.list", "events.list"
+        "categories.list", "links.list", "meetings.list", "notifications.list", "org.list", "events.list", "tasks.list"
       ]);
       state.perfil = resultado["users.me"];
       if (!state.perfil) throw new ApiError(FRIENDLY.auth, { code: "auth" });
@@ -8467,7 +8554,7 @@ a.anexo-chip:hover { border-color: var(--secondary); }
     try {
       const acoes = [
         "employees.list", "announcements.list", "announcements.audience",
-        "categories.list", "links.list", "meetings.list", "notifications.list", "org.list", "events.list"
+        "categories.list", "links.list", "meetings.list", "notifications.list", "org.list", "events.list", "tasks.list"
       ];
       if (state.isAdmin) acoes.push("users.list");
 
@@ -8501,6 +8588,7 @@ a.anexo-chip:hover { border-color: var(--secondary); }
     if (resultado["meetings.list"]) state.meetings = resultado["meetings.list"];
     if (resultado["org.list"]) state.organograma = resultado["org.list"];
     if (resultado["events.list"]) state.events = resultado["events.list"];
+    if (resultado["tasks.list"]) state.tasks = resultado["tasks.list"];
     if (resultado["notifications.list"]) {
       state.avisos = resultado["notifications.list"];
       atualizarSino();
@@ -8717,7 +8805,15 @@ a.anexo-chip:hover { border-color: var(--secondary); }
       </button>`;
     }).join("");
 
-    grid.innerHTML =
+    // Suas tarefas
+    const tarefas = minhasAbertas().sort(ordenarTarefas);
+    const cardTarefas = painel("Suas tarefas", "check",
+      tarefas.length ? `<div class="tasks">${tarefas.slice(0, 6).map((t) => taskRow(t, true)).join("")}</div>`
+        : vazio("Nenhuma tarefa aberta para você."),
+      `<button class="link-btn" data-action="new-task">Nova</button><button class="link-btn" data-goto="tarefas">Ver todas</button>`,
+      tarefas.length ? `<span class="today-card__count is-alert">${tarefas.length}</span>` : "");
+
+    grid.innerHTML = cardTarefas.replace('class="today-card"', 'class="today-card today-card--wide"') +
       painel("Fora hoje", "clock",
         fora.length ? listaFora : vazio("Toda a equipe está disponível hoje."),
         `<button class="link-btn" data-goto="equipe">Ver equipe</button>`,
@@ -8733,6 +8829,374 @@ a.anexo-chip:hover { border-color: var(--secondary); }
       painel("Próximos no calendário", "calendar",
         proximos.length ? listaEventos : vazio("Nada marcado para as próximas três semanas."),
         `<button class="link-btn" data-goto="calendario">Calendário</button>`);
+  }
+
+  // ==========================================================================
+  // Tarefas: qualquer pessoa cria e passa; check de feito; comentários
+  // ==========================================================================
+  const PRIORIDADE_COR = { "Alta": "var(--danger)", "Média": "var(--warning)", "Baixa": "var(--text-mute)" };
+
+  const nomePerfil = (id) => {
+    const p = state.audiencia.find((x) => String(x.id) === String(id));
+    return p ? (p.nome || p.email || "—") : "—";
+  };
+  const primeiroNomePerfil = (id) => firstName(nomePerfil(id)) || nomePerfil(id);
+  const souEu = (id) => String(id) === String(state.perfil?.id);
+
+  function prazoInfo(tarefa) {
+    if (!tarefa.prazo) return null;
+    const hoje = hojeIso();
+    const amanha = isoLocal(new Date(Date.now() + 86400000));
+    if (tarefa.feita) return { texto: formatDateShort(tarefa.prazo), classe: "" };
+    if (tarefa.prazo < hoje) return { texto: `Atrasada · ${formatDateShort(tarefa.prazo)}`, classe: "is-late" };
+    if (tarefa.prazo === hoje) return { texto: "Vence hoje", classe: "is-today" };
+    if (tarefa.prazo === amanha) return { texto: "Vence amanhã", classe: "is-soon" };
+    return { texto: formatDateShort(tarefa.prazo), classe: "" };
+  }
+
+  const minhasAbertas = () => state.tasks.filter((t) => !t.feita && (t.responsaveis || []).some(souEu));
+  const ordenarTarefas = (a, b) => (a.prazo || "9999").localeCompare(b.prazo || "9999")
+    || ({ "Alta": 0, "Média": 1, "Baixa": 2 }[a.prioridade] ?? 1) - ({ "Alta": 0, "Média": 1, "Baixa": 2 }[b.prioridade] ?? 1)
+    || String(b.criado_em).localeCompare(String(a.criado_em));
+
+  function taskRow(t, compacta = false) {
+    const prazo = prazoInfo(t);
+    const para = (t.responsaveis || []).map((id) => souEu(id) ? "você" : primeiroNomePerfil(id)).join(", ");
+    const de = t.criado_por ? (souEu(t.criado_por) ? "você" : primeiroNomePerfil(t.criado_por)) : "—";
+    const comentarios = (t.comentarios || []).length;
+    return `
+    <article class="task ${t.feita ? "is-done" : ""} ${prazo?.classe || ""} ${compacta ? "task--compact" : ""}">
+      <button class="task__check" data-action="toggle-task" data-id="${escapeHtml(t.id)}"
+              aria-pressed="${t.feita ? "true" : "false"}" title="${t.feita ? "Marcar como não feita" : "Marcar como feita"}">${icon("check", 14)}</button>
+      <button class="task__main" data-action="open-task" data-id="${escapeHtml(t.id)}">
+        <span class="task__title">
+          <span class="task__prio" style="--prio:${PRIORIDADE_COR[t.prioridade] || PRIORIDADE_COR["Média"]}" title="Prioridade ${escapeHtml(t.prioridade)}"></span>
+          ${escapeHtml(t.titulo)}
+        </span>
+        <span class="task__meta">
+          De <b>${escapeHtml(de)}</b> para <b>${escapeHtml(para || "—")}</b>
+          ${comentarios ? `<span class="task__comments">${icon("chat", 12)} ${comentarios}</span>` : ""}
+          ${t.link ? `<span class="task__comments">${icon("link", 12)}</span>` : ""}
+        </span>
+      </button>
+      ${prazo ? `<span class="task__due ${prazo.classe}">${icon("calendar", 12)} ${escapeHtml(prazo.texto)}</span>` : ""}
+    </article>`;
+  }
+
+  function renderTasks() {
+    const alvo = document.getElementById("taskList");
+    if (!alvo) return;
+    const aba = state.taskTab || "minhas";
+    const termo = slugify(state.taskSearch || "");
+    const meuId = state.perfil?.id;
+
+    const filtros = {
+      minhas: (t) => !t.feita && (t.responsaveis || []).some(souEu),
+      passei: (t) => !t.feita && String(t.criado_por) === String(meuId),
+      todas: (t) => !t.feita,
+      feitas: (t) => t.feita
+    };
+    const contar = (f) => state.tasks.filter(f).length;
+    const abas = [
+      ["minhas", "Para mim", "user2"],
+      ["passei", "Que eu passei", "send"],
+      ["todas", "Todas abertas", "list"],
+      ["feitas", "Feitas", "check"]
+    ];
+    const tabs = document.getElementById("taskTabs");
+    if (tabs) {
+      tabs.innerHTML = abas.map(([chave, rotulo, ic]) => `
+        <button class="tab ${aba === chave ? "is-active" : ""}" data-task-tab="${chave}">
+          ${icon(ic, 15)} ${rotulo} <span class="tab__count">${contar(filtros[chave])}</span>
+        </button>`).join("");
+    }
+
+    let lista = state.tasks.filter(filtros[aba]);
+    if (termo) {
+      lista = lista.filter((t) => slugify([t.titulo, t.descricao, nomePerfil(t.criado_por), ...(t.responsaveis || []).map(nomePerfil)].join(" ")).includes(termo));
+    }
+    lista = aba === "feitas"
+      ? lista.sort((a, b) => String(b.feita_em).localeCompare(String(a.feita_em)))
+      : lista.sort(ordenarTarefas);
+
+    if (!lista.length) {
+      const textos = {
+        minhas: ["Nenhuma tarefa para você", "Quando alguém te passar uma tarefa, ela aparece aqui e no sino."],
+        passei: ["Você ainda não passou tarefas", "Crie uma tarefa e escolha para quem ela é."],
+        todas: ["Nenhuma tarefa aberta", "A equipe está em dia."],
+        feitas: ["Nada concluído ainda", "As tarefas marcadas como feitas ficam guardadas aqui."]
+      };
+      alvo.innerHTML = emptyState({
+        title: termo ? "Nenhuma tarefa encontrada" : textos[aba][0],
+        text: termo ? "Tente outra palavra." : textos[aba][1],
+        iconName: "check",
+        action: aba !== "feitas" ? '<button class="btn btn--primary" data-action="new-task">Nova tarefa</button>' : ""
+      });
+      return;
+    }
+
+    if (aba === "feitas") {
+      alvo.innerHTML = `<div class="tasks">${lista.map((t) => taskRow(t)).join("")}</div>`;
+      return;
+    }
+    // Agrupa pelo prazo: atrasadas, hoje, esta semana, depois, sem prazo.
+    const hoje = hojeIso();
+    const semana = isoLocal(new Date(Date.now() + 6 * 86400000));
+    const grupos = [
+      ["Atrasadas", (t) => t.prazo && t.prazo < hoje],
+      ["Hoje", (t) => t.prazo === hoje],
+      ["Próximos 7 dias", (t) => t.prazo > hoje && t.prazo <= semana],
+      ["Mais adiante", (t) => t.prazo > semana],
+      ["Sem prazo", (t) => !t.prazo]
+    ];
+    alvo.innerHTML = grupos.map(([nome, f]) => {
+      const itens = lista.filter(f);
+      return itens.length ? `
+        <section class="task-group">
+          <h3 class="link-block__title">${nome} <span>${itens.length}</span></h3>
+          <div class="tasks">${itens.map((t) => taskRow(t)).join("")}</div>
+        </section>` : "";
+    }).join("");
+  }
+
+  function pessoasPicker(selecionadas = []) {
+    const escolhidas = new Set(selecionadas.map(String));
+    const pessoas = [...state.audiencia].sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR"));
+    return `
+      <div class="people-pick">
+        <input type="search" class="people-pick__search" placeholder="Buscar pessoa…" autocomplete="off">
+        <div class="people-pick__list">
+          ${pessoas.map((p) => `
+            <label class="people-pick__item" data-nome="${escapeHtml(slugify(p.nome || p.email || ""))}">
+              <input type="checkbox" value="${escapeHtml(p.id)}" ${escolhidas.has(String(p.id)) ? "checked" : ""}>
+              <span class="avatar avatar--xs">${initials(p.nome || p.email)}</span>
+              <span>${escapeHtml(p.nome || p.email)}${souEu(p.id) ? " (você)" : ""}</span>
+            </label>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  function taskFormBody(t = {}) {
+    const value = (k) => escapeHtml(t[k] || "");
+    const prio = t.prioridade || "Média";
+    return `
+    <form class="form-grid" id="taskForm" novalidate>
+      <div class="field span-2">
+        <label class="field__label" for="t-titulo">O que precisa ser feito</label>
+        <input id="t-titulo" name="titulo" value="${value("titulo")}" placeholder="Ex.: Levar os livros para a Conferência Feminina" required>
+      </div>
+      <div class="field span-2">
+        <span class="field__label">Para quem</span>
+        ${pessoasPicker(t.responsaveis || [])}
+      </div>
+      <div class="field">
+        <label class="field__label" for="t-prazo">Prazo (opcional)</label>
+        <input id="t-prazo" name="prazo" type="date" value="${value("prazo")}">
+      </div>
+      <div class="field">
+        <label class="field__label" for="t-prio">Prioridade</label>
+        <select id="t-prio" name="prioridade">
+          ${["Alta", "Média", "Baixa"].map((p) => `<option ${p === prio ? "selected" : ""}>${p}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field span-2">
+        <label class="field__label" for="t-desc">Detalhes (opcional)</label>
+        <textarea id="t-desc" name="descricao" placeholder="Explique o que precisa, onde estão os arquivos, o que entregar…">${value("descricao")}</textarea>
+      </div>
+      <div class="field span-2">
+        <label class="field__label" for="t-link">Link (opcional)</label>
+        <input id="t-link" name="link" value="${value("link")}" placeholder="Ex.: pasta no Drive, card do Trello, planilha">
+      </div>
+    </form>`;
+  }
+
+  function bindPessoasPicker(container) {
+    const busca = container.querySelector(".people-pick__search");
+    busca?.addEventListener("input", () => {
+      const t = slugify(busca.value);
+      container.querySelectorAll(".people-pick__item").forEach((item) => {
+        item.hidden = Boolean(t) && !item.dataset.nome.includes(t);
+      });
+    });
+  }
+
+  function openTaskForm(t = {}) {
+    const editing = Boolean(t.id);
+    Modal.open({
+      title: editing ? "Editar tarefa" : "Nova tarefa",
+      subtitle: editing ? `Criada por ${nomePerfil(t.criado_por)}` : "Quem receber é avisado no sino",
+      body: taskFormBody(t),
+      footer: `
+      <button class="btn btn--ghost" data-close>Cancelar</button>
+      <span class="spacer"></span>
+      <button class="btn btn--primary" id="saveTask">${icon("check", 15)} ${editing ? "Salvar" : "Criar tarefa"}</button>`,
+      onMount: (container) => {
+        bindPessoasPicker(container);
+        container.querySelector("#t-titulo")?.focus();
+        container.querySelector("#saveTask").addEventListener("click", async (event) => {
+          const form = container.querySelector("#taskForm");
+          const data = {
+            id: t.id,
+            titulo: form.titulo.value.trim(),
+            descricao: form.descricao.value,
+            prazo: form.prazo.value,
+            prioridade: form.prioridade.value,
+            link: form.link.value.trim(),
+            responsaveis: [...container.querySelectorAll(".people-pick__item input:checked")].map((c) => c.value)
+          };
+          if (!data.titulo) { Toast.warning("Escreva o que precisa ser feito."); return; }
+          if (!data.responsaveis.length) { Toast.warning("Escolha para quem é a tarefa."); return; }
+          const button = event.currentTarget;
+          button.disabled = true;
+          button.innerHTML = '<span class="spinner"></span> Salvando…';
+          try {
+            await call(editing ? "tasks.update" : "tasks.create", data);
+            Modal.close();
+            const outros = data.responsaveis.filter((id) => !souEu(id)).length;
+            Toast.success(editing ? "Tarefa atualizada." : outros ? "Tarefa criada. Quem recebeu foi avisado." : "Tarefa criada.");
+            await sync(true);
+          } catch (error) {
+            Toast.error(friendlyMessage(error));
+            button.disabled = false;
+            button.innerHTML = `${icon("check", 15)} ${editing ? "Salvar" : "Criar tarefa"}`;
+          }
+        });
+      }
+    });
+  }
+
+  async function toggleTask(id) {
+    const t = state.tasks.find((x) => String(x.id) === String(id));
+    if (!t) return;
+    const nova = !t.feita;
+    t.feita = nova;
+    t.feita_em = nova ? new Date().toISOString() : null;
+    render();
+    try {
+      await call("tasks.toggle", { id, feita: nova });
+      Toast.success(nova ? "Tarefa concluída." : "Tarefa reaberta.");
+    } catch (error) {
+      t.feita = !nova;
+      render();
+      Toast.error(friendlyMessage(error));
+    }
+  }
+
+  function taskDetailBody(t) {
+    const meuId = state.perfil?.id;
+    const prazo = prazoInfo(t);
+    const pessoas = (ids) => ids.map((id) => `
+      <span class="person-chip"><span class="avatar avatar--xs">${initials(nomePerfil(id))}</span>${escapeHtml(nomePerfil(id))}${souEu(id) ? " (você)" : ""}</span>`).join("");
+    return `
+    <div class="task-detail">
+      <div class="task-detail__head">
+        <button class="task__check task__check--lg" id="detailToggle" aria-pressed="${t.feita ? "true" : "false"}">${icon("check", 18)}</button>
+        <div>
+          <h3 class="task-detail__title">${escapeHtml(t.titulo)}</h3>
+          <div class="task-detail__tags">
+            <span class="badge" style="--status-color:${PRIORIDADE_COR[t.prioridade]};--status-soft:transparent">Prioridade ${escapeHtml(t.prioridade)}</span>
+            ${prazo ? `<span class="task__due ${prazo.classe}">${icon("calendar", 12)} ${escapeHtml(prazo.texto)}</span>` : ""}
+            ${t.feita ? `<span class="task__due">${icon("check", 12)} Feita ${t.feita_por ? `por ${escapeHtml(primeiroNomePerfil(t.feita_por))}` : ""} em ${escapeHtml(formatDateTime(t.feita_em))}</span>` : ""}
+          </div>
+        </div>
+      </div>
+      <div class="task-detail__people">
+        <div><span class="eyebrow">Criada por</span><div>${pessoas(t.criado_por ? [t.criado_por] : [])}</div></div>
+        <div><span class="eyebrow">Para</span><div>${pessoas(t.responsaveis || [])}</div></div>
+      </div>
+      ${t.descricao ? `<div class="task-detail__desc">${escapeHtml(t.descricao)}</div>` : ""}
+      ${t.link ? `<a class="anexo-chip" href="${escapeHtml(hrefDe(t.link))}" target="_blank" rel="noopener">${icon("external", 13)} ${escapeHtml(domainOf(t.link) || "Abrir link")}</a>` : ""}
+      <div class="task-detail__thread">
+        <span class="eyebrow">Comentários · ${(t.comentarios || []).length}</span>
+        ${commentsBody(t, meuId, state.podeEditar)}
+      </div>
+    </div>`;
+  }
+
+  function openTask(id) {
+    const t = state.tasks.find((x) => String(x.id) === String(id));
+    if (!t) { Toast.warning("Essa tarefa não existe mais."); return; }
+    const meuId = state.perfil?.id;
+    const podeMexer = state.podeEditar || souEu(t.criado_por) || (t.responsaveis || []).some(souEu);
+    const podeExcluir = state.podeEditar || souEu(t.criado_por);
+
+    Modal.open({
+      title: "Tarefa",
+      size: "lg",
+      body: taskDetailBody(t),
+      footer: `
+      ${podeExcluir ? `<button class="btn btn--ghost btn--danger-text" id="delTask">${icon("trash", 14)} Excluir</button>` : ""}
+      <span class="spacer"></span>
+      ${podeMexer ? `<button class="btn btn--ghost" id="editTask">${icon("edit", 14)} Editar</button>` : ""}
+      <button class="btn btn--primary" data-close>Fechar</button>`,
+      onMount: (container) => {
+        ligarMencoes(container);
+        const thread = container.querySelector("#thread");
+        if (thread) thread.scrollTop = thread.scrollHeight;
+
+        container.querySelector("#detailToggle")?.addEventListener("click", async () => {
+          Modal.close();
+          await toggleTask(t.id);
+        });
+        container.querySelector("#editTask")?.addEventListener("click", () => {
+          Modal.close();
+          setTimeout(() => openTaskForm(t), 180);
+        });
+        container.querySelector("#delTask")?.addEventListener("click", async () => {
+          Modal.close();
+          const ok = await Modal.confirm({ title: "Excluir tarefa", text: `<strong>${escapeHtml(t.titulo)}</strong> e os comentários dela serão excluídos.` });
+          if (!ok) return;
+          try {
+            await call("tasks.delete", { id: t.id });
+            Toast.success("Tarefa excluída.");
+            await sync(true);
+          } catch (error) {
+            Toast.error(friendlyMessage(error));
+          }
+        });
+
+        container.querySelector("#thread")?.addEventListener("click", async (e) => {
+          const b = e.target.closest("[data-del-comment]");
+          if (!b) return;
+          try {
+            await call("tasks.commentDelete", { id: b.dataset.delComment });
+            t.comentarios = (t.comentarios || []).filter((c) => String(c.id) !== b.dataset.delComment);
+            container.querySelector("#thread").innerHTML = threadHTML(t, meuId, state.podeEditar);
+            render();
+          } catch (error) {
+            Toast.error(friendlyMessage(error));
+          }
+        });
+
+        const campo = container.querySelector("#commentText");
+        const contador = container.querySelector("#commentCount");
+        const enviar = container.querySelector("#commentSend");
+        campo?.addEventListener("input", () => { contador.textContent = `${campo.value.length} / 2000`; });
+        campo?.addEventListener("keydown", (event) => {
+          if ((event.ctrlKey || event.metaKey) && event.key === "Enter") enviar.click();
+        });
+        enviar?.addEventListener("click", async () => {
+          const texto = campo.value.trim();
+          if (!texto) { Toast.warning("Escreva alguma coisa antes de enviar."); return; }
+          enviar.disabled = true;
+          enviar.innerHTML = '<span class="spinner"></span> Enviando…';
+          try {
+            const novo = await call("tasks.comment", { id: t.id, texto, mencoes: mencoesNoTexto(texto) });
+            t.comentarios = [...(t.comentarios || []), novo];
+            campo.value = "";
+            contador.textContent = "0 / 2000";
+            container.querySelector("#thread").innerHTML = threadHTML(t, meuId, state.podeEditar);
+            container.querySelector("#thread").scrollTop = 1e6;
+            render();
+          } catch (error) {
+            Toast.error(friendlyMessage(error));
+          } finally {
+            enviar.disabled = false;
+            enviar.innerHTML = `${icon("send", 14)} Enviar`;
+          }
+        });
+      }
+    });
   }
 
   // ---------- Calendário da editora ----------
@@ -9211,6 +9675,10 @@ a.anexo-chip:hover { border-color: var(--secondary); }
     document.getElementById("navCountLinks").textContent = state.links.length;
     document.getElementById("navCountMeetings").textContent = upcomingMeetings(state.meetings).length;
     document.getElementById("navCountEvents").textContent = proximosEventos(30).length;
+    const minhasTarefas = minhasAbertas().length;
+    const contaTarefas = document.getElementById("navCountTasks");
+    contaTarefas.textContent = minhasTarefas;
+    contaTarefas.classList.toggle("is-alert", minhasTarefas > 0);
     atualizarSeloContas();
 
     document.getElementById("kpis").innerHTML = renderKPIs(state.employees, state.kpiFilter);
@@ -9223,6 +9691,7 @@ a.anexo-chip:hover { border-color: var(--secondary); }
     renderMyStatus();
     renderToday();
     renderCalendar();
+    renderTasks();
 
     const filtered = sortEmployees(applyFilters(state.employees, state));
     const grid = document.getElementById("employeeGrid");
@@ -9944,7 +10413,7 @@ a.anexo-chip:hover { border-color: var(--secondary); }
             const destino = botao.dataset.destino;
             await darPorVistos();
             Modal.close();
-            if (destino === "comunicados" || destino === "reunioes") {
+            if (["comunicados", "reunioes", "tarefas"].includes(destino)) {
               setTimeout(() => switchView(destino), 220);
             }
           });
@@ -11174,6 +11643,16 @@ a.anexo-chip:hover { border-color: var(--secondary); }
         setTimeout(() => renderSearchResults(""), 0);
       }
     });
+    document.getElementById("taskSearch")?.addEventListener("input", (e) => {
+      state.taskSearch = e.target.value;
+      renderTasks();
+    });
+    document.getElementById("taskTabs")?.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-task-tab]");
+      if (!b) return;
+      state.taskTab = b.dataset.taskTab;
+      renderTasks();
+    });
     document.getElementById("filtersToggle")?.addEventListener("click", () => {
       document.getElementById("teamFilters").classList.toggle("is-open");
     });
@@ -11330,6 +11809,9 @@ a.anexo-chip:hover { border-color: var(--secondary); }
           break;
         case "show-password": await mostrarSenha(id, button); break;
         case "my-status": openMyStatus(); break;
+        case "new-task": openTaskForm(); break;
+        case "open-task": openTask(id); break;
+        case "toggle-task": await toggleTask(id); break;
         case "new-event": openEventForm(button.dataset.date ? { data: button.dataset.date } : {}); break;
         case "edit-event": {
           const evento = state.events.find((item) => String(item.id) === String(id));
