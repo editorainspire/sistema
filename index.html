@@ -3624,7 +3624,7 @@ html[data-theme="dark"] .nav__item.is-active { color: #fff; }
 .cal__add { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: var(--text-mute); opacity: 0; transition: opacity var(--fast) var(--ease); }
 .cal__day:hover .cal__add { opacity: 1; }
 .cal__add:hover { background: var(--primary-soft); color: var(--inspire); }
-.cal__items { display: grid; gap: 3px; }
+.cal__items { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
 .cal__item {
   display: block; width: 100%; text-align: left; font: inherit;
   font-size: 11.5px; line-height: 1.3; padding: 3px 6px; border-radius: 6px;
@@ -3634,6 +3634,20 @@ html[data-theme="dark"] .nav__item.is-active { color: #fff; }
 }
 html[data-theme="dark"] .cal__item { color: #fff; background: color-mix(in srgb, var(--item) 32%, transparent); }
 .cal__item b { font-weight: 700; }
+/* Eventos de vários dias: uma faixa contínua entre os dias */
+.cal__item.is-start { border-radius: 6px 0 0 6px; margin-right: -7px; width: calc(100% + 7px); }
+.cal__item.is-mid { border-radius: 0; border-left: 0; margin: 0 -7px; width: calc(100% + 14px); padding-left: 9px; }
+.cal__item.is-end { border-radius: 0 6px 6px 0; border-left: 0; margin-left: -7px; width: calc(100% + 7px); padding-left: 9px; }
+.cal__day:nth-child(7n+1) .cal__item.is-mid, .cal__day:nth-child(7n+1) .cal__item.is-end { margin-left: 0; width: calc(100% + 7px); border-left: 3px solid var(--item); }
+.cal__day:nth-child(7n+1) .cal__item.is-end { width: 100%; }
+.cal__day:nth-child(7n) .cal__item.is-start, .cal__day:nth-child(7n) .cal__item.is-mid { margin-right: 0; width: 100%; }
+.cal__day:nth-child(7n) .cal__item.is-mid { width: calc(100% + 7px); }
+/* O nome de um evento de vários dias corre por cima da faixa até o fim da semana */
+.cal__item.is-start, .cal__item.is-mid, .cal__item.is-end { overflow: visible; }
+.cal__lbl { position: relative; z-index: 2; display: block; width: max-content; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(var(--n, 1) * 100% + (var(--n, 1) - 1) * 13px); }
+.cal__item--vazio { visibility: hidden; pointer-events: none; height: 21px; border: 0; padding: 0; }
+.cal__day:has(.cal__item--folga) { background: color-mix(in srgb, #2E9E6A 6%, transparent); }
+.cal__day:has(.cal__item--folga[style*="#8A9BB0"]) { background: color-mix(in srgb, #8A9BB0 10%, transparent); }
 .cal__more { font-size: 11px; color: var(--text-mute); padding-left: 4px; }
 
 /* ---------- Formulários: caixas de seleção e senha ---------- */
@@ -3699,6 +3713,14 @@ a.anexo-chip:hover { border-color: var(--secondary); }
   .search__results { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
   .cal__day { min-height: 64px; padding: 3px; }
   .cal__item { font-size: 0; padding: 0; height: 6px; border-left: 0; border-radius: 3px; background: var(--item); }
+  .cal__item--vazio { height: 6px; }
+  .cal__item.is-start { margin-right: -4px; width: calc(100% + 4px); border-radius: 3px 0 0 3px; }
+  .cal__item.is-mid { margin: 0 -4px; width: calc(100% + 8px); padding: 0; }
+  .cal__item.is-end { margin-left: -4px; width: calc(100% + 4px); padding: 0; border-radius: 0 3px 3px 0; }
+  .cal__day:nth-child(7n+1) .cal__item.is-mid, .cal__day:nth-child(7n+1) .cal__item.is-end { margin-left: 0; border-left: 0; width: calc(100% + 4px); }
+  .cal__day:nth-child(7n) .cal__item.is-start, .cal__day:nth-child(7n) .cal__item.is-mid { margin-right: 0; width: 100%; }
+  .cal__day:nth-child(7n) .cal__item.is-mid { margin-left: -4px; width: calc(100% + 4px); }
+  .cal__lbl { display: none; }
   .cal__item b { display: none; }
   .cal__add { opacity: 1; width: 18px; height: 18px; }
   .cal__head { padding: var(--sp-3) var(--sp-4); }
@@ -5471,6 +5493,7 @@ a.anexo-chip:hover { border-color: var(--secondary); }
     star: '<path d="m12 3 2.7 5.6 6.3.9-4.5 4.3 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.5l6.3-.9z"/>',
     copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
     pin: '<path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
     clip: '<path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>',
     file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',
     user2: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -8723,6 +8746,8 @@ a.anexo-chip:hover { border-color: var(--secondary); }
     "Evento":               { color: "#048C9D", icon: "megaphone" },
     "Aniversário de autor": { color: "#C2417A", icon: "cake" },
     "Prazo":                { color: "#D9534F", icon: "clock" },
+    "Feriado":              { color: "#2E9E6A", icon: "flag" },
+    "Recesso":              { color: "#8A9BB0", icon: "clock" },
     "Outro":                { color: "#7A6BC4", icon: "star" }
   });
   const tipoEvento = (tipo) => EVENT_TYPES[tipo] || EVENT_TYPES.Outro;
@@ -8835,23 +8860,53 @@ a.anexo-chip:hover { border-color: var(--secondary); }
 
     const inicio = isoLocal(new Date(ano, mes, 1 - new Date(ano, mes, 1).getDay()));
     const fim = isoLocal(new Date(ano, mes + 1, 14));
+    // Cada evento ganha uma "faixa" fixa: assim um evento de vários dias
+    // fica na mesma linha em todos os dias e aparece como uma barra contínua.
+    const ocorrencias = eventos
+      .map((evento) => ({ evento, dias: diasDoEvento(evento, inicio, fim) }))
+      .filter((o) => o.dias.length)
+      .sort((a, b) => a.dias[0].localeCompare(b.dias[0])
+        || b.dias.length - a.dias.length
+        || String(a.evento.hora).localeCompare(String(b.evento.hora))
+        || String(a.evento.id).localeCompare(String(b.evento.id)));
+    const ocupadas = new Map();
     const porDia = new Map();
-    eventos.forEach((evento) => {
-      diasDoEvento(evento, inicio, fim).forEach((dia) => {
+    ocorrencias.forEach(({ evento, dias }) => {
+      let faixa = 0;
+      while (dias.some((dia) => ocupadas.get(dia)?.has(faixa))) faixa += 1;
+      dias.forEach((dia, i) => {
+        if (!ocupadas.has(dia)) ocupadas.set(dia, new Set());
+        ocupadas.get(dia).add(faixa);
         if (!porDia.has(dia)) porDia.set(dia, []);
-        porDia.get(dia).push(evento);
+        // Quantos dias a faixa ainda ocupa nesta semana (para o nome caber).
+        let resto = 1;
+        while (i + resto < dias.length && new Date(`${dias[i + resto]}T12:00:00`).getDay() !== 0) resto += 1;
+        porDia.get(dia)[faixa] = { evento, primeiro: i === 0, ultimo: i === dias.length - 1, resto };
       });
     });
 
-    alvo.innerHTML = gradeDoMes(ano, mes, (iso) => (porDia.get(iso) || [])
-      .sort((a, b) => String(a.hora).localeCompare(String(b.hora)))
-      .map((evento) => {
+    const FOLGA = new Set(["Feriado", "Recesso"]);
+    alvo.innerHTML = gradeDoMes(ano, mes, (iso) => {
+      const linhas = porDia.get(iso) || [];
+      const semana = new Date(`${iso}T12:00:00`).getDay();
+      const itens = [];
+      for (let i = 0; i < linhas.length; i += 1) {
+        const linha = linhas[i];
+        if (!linha) { itens.push({ html: '<span class="cal__item cal__item--vazio" aria-hidden="true"></span>' }); continue; }
+        const { evento, primeiro, ultimo, resto } = linha;
         const tipo = tipoEvento(evento.tipo);
-        return {
-          html: `<button class="cal__item" style="--item:${tipo.color}" data-action="edit-event" data-id="${escapeHtml(evento.id)}" title="${escapeHtml(evento.titulo)}">
-            ${evento.hora ? `<b>${escapeHtml(evento.hora)}</b> ` : ""}${escapeHtml(evento.titulo)}</button>`
-        };
-      }), "eventos", true);
+        const unico = primeiro && ultimo;
+        const forma = unico ? "" : primeiro ? "is-start" : ultimo ? "is-end" : "is-mid";
+        const mostraNome = primeiro || semana === 0;
+        itens.push({
+          html: `<button class="cal__item ${forma} ${FOLGA.has(evento.tipo) ? "cal__item--folga" : ""}" style="--item:${tipo.color};--n:${resto}" data-action="edit-event" data-id="${escapeHtml(evento.id)}" title="${escapeHtml(evento.titulo)}">
+            ${mostraNome ? `<span class="cal__lbl">${evento.hora && primeiro ? `<b>${escapeHtml(evento.hora)}</b> ` : ""}${escapeHtml(evento.titulo)}</span>` : "&nbsp;"}</button>`
+        });
+      }
+      // Espaços vazios no fim não contam.
+      while (itens.length && itens[itens.length - 1].html.includes("cal__item--vazio")) itens.pop();
+      return itens;
+    }, "eventos", true);
 
     // Filtros por tipo
     const chips = document.getElementById("eventChips");
