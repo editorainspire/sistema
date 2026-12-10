@@ -6,7 +6,7 @@
   <meta name="description" content="Painel de presença da equipe da Editora Inspire: quem está disponível, quem está fora e quem responde durante a ausência.">
   <meta name="theme-color" content="#0F2B46">
   <meta name="robots" content="noindex, nofollow">
-  <title>Inspire Presence — Gestão da Equipe</title>
+  <title>Gestão Inspire</title>
 
   <!--
     Ícone da aba. Vai embutido em base64 pelo mesmo motivo do logo: o painel é
@@ -24,10 +24,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
 /* ==========================================================================
-   Inspire Presence — estilo
+   Gestão Inspire — estilo
    Tokens, reset, tipografia, layout, header, sidebar, componentes
    ========================================================================== */
 
@@ -1577,6 +1577,130 @@ html[data-theme="dark"] .badge--cake { color: var(--secondary); }
 }
 .shortcut__admin button svg { width: 14px; height: 14px; stroke-width: 1.9; }
 .shortcut__admin button:hover { background: var(--surface-2); color: var(--primary); }
+
+/* ---------- Atalhos: pastas, caminho e favoritos ---------- */
+.crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.crumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-soft);
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.crumbs__item:hover { background: var(--surface-2); color: var(--primary); }
+.crumbs__item.is-current { color: var(--primary); font-weight: 600; }
+.crumbs__item svg { width: 14px; height: 14px; }
+.crumbs__sep { display: inline-grid; color: var(--text-mute); }
+.crumbs__sep svg { width: 13px; height: 13px; transform: rotate(-90deg); }
+.crumbs__note { margin-left: auto; font-size: 12px; color: var(--text-mute); padding-right: 6px; }
+
+.link-block + .link-block { margin-top: var(--sp-6); }
+.link-block__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: var(--sp-3);
+}
+.link-block__title svg { width: 15px; height: 15px; color: var(--secondary); }
+.link-block__title span { font-weight: 500; letter-spacing: 0; }
+
+.folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--sp-3);
+}
+.folder-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--base) var(--ease), box-shadow var(--base) var(--ease), border-color var(--base) var(--ease);
+  animation: fadeUp .45s var(--ease) backwards;
+}
+.folder-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--status-color, var(--secondary)) 45%, var(--border));
+}
+.folder-card__hit { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.folder-card__hit:focus-visible { outline: 2px solid var(--status-color, var(--primary)); outline-offset: 2px; }
+.folder-card__icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-md);
+  background: var(--status-soft, var(--surface-2));
+  color: var(--status-color, var(--text-soft));
+}
+.folder-card__body { min-width: 0; flex: 1; padding-right: 52px; }
+.folder-card__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.folder-card__meta { font-size: 12px; color: var(--text-mute); margin-top: 2px; }
+.folder-card .shortcut__admin { top: 50%; bottom: auto; transform: translateY(-50%); }
+.folder-card:hover .shortcut__admin, .folder-card:focus-within .shortcut__admin { opacity: 1; }
+
+.shortcut__admin { right: 44px; }
+.shortcut__star {
+  position: absolute;
+  right: var(--sp-3);
+  bottom: var(--sp-3);
+  z-index: 2;
+  padding: 5px;
+  border-radius: var(--r-sm);
+  color: var(--text-mute);
+  opacity: 0;
+  transition: opacity var(--base) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+.shortcut__star svg { width: 15px; height: 15px; stroke-width: 1.9; }
+.shortcut:hover .shortcut__star, .shortcut__star:focus-visible { opacity: 1; }
+.shortcut__star:hover { background: var(--surface-2); color: var(--secondary); }
+.shortcut__star.is-on { opacity: 1; color: var(--secondary); }
+.shortcut__star.is-on svg { fill: currentColor; }
+.shortcut .tag svg { width: 11px; height: 11px; vertical-align: -1px; }
+
+@media (hover: none) {
+  .shortcut__admin, .shortcut__star, .folder-card .shortcut__admin { opacity: 1; }
+}
+@media (max-width: 720px) {
+  .folders { grid-template-columns: 1fr 1fr; }
+  .crumbs__note { display: none; }
+}
+@media (max-width: 400px) {
+  .folders { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 720px) {
   .shortcuts { grid-template-columns: 1fr; }
@@ -3286,6 +3410,318 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 .print-header { display: none; }
 .print-header h1 { font-size: 22px; }
 .print-header p { font-size: 12px; color: #555; }
+
+/* ==========================================================================
+   Gestão Inspire — novidades (dez/2026)
+   ========================================================================== */
+
+/* ---------- Identidade da editora: azul Inspire + Montserrat ---------- */
+:root {
+  --bg: #F4F7FA;
+  --primary: #0A3D6B;
+  --primary-hover: #005091;
+  --primary-soft: rgba(0, 93, 165, .09);
+  --secondary: #00A1CF;
+  --secondary-soft: rgba(0, 161, 207, .14);
+  --inspire: #005DA5;
+  --inspire-grad: linear-gradient(160deg, #00A1CF 0%, #005091 100%);
+  --info: #005DA5;
+  --info-soft: rgba(0, 93, 165, .11);
+  --text: #23303D;
+  --border: #E2E8EF;
+  --surface-2: #EEF3F8;
+  --gray: #E6ECF2;
+  --shadow-xs: 0 1px 2px rgba(0, 61, 107, .05);
+  --shadow-sm: 0 2px 8px rgba(0, 61, 107, .07);
+  --shadow-md: 0 8px 24px rgba(0, 61, 107, .10);
+  --shadow-lg: 0 24px 60px rgba(0, 61, 107, .16);
+}
+html[data-theme="dark"] {
+  --bg: #07182A;
+  --card: #0E2238;
+  --surface-2: #132B45;
+  --border: #1B3754;
+  --gray: #1B3754;
+  --secondary: #3FC1E6;
+  --inspire: #3FA7E6;
+}
+body, button, input, select, textarea { font-family: 'Montserrat', -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.header__title h1, .view h2, .modal__title { letter-spacing: -.02em; }
+
+.btn--primary { background: var(--inspire); color: #fff; }
+.btn--primary:hover:not(:disabled) { background: #005091; }
+html[data-theme="dark"] .btn--primary { background: var(--inspire); color: #fff; }
+.btn--gold { background: var(--inspire-grad); color: #fff; }
+
+.sidebar .brand { padding-bottom: var(--sp-4); }
+.nav__item.is-active { background: var(--primary-soft); color: var(--inspire); }
+.nav__item.is-active svg { color: var(--inspire); }
+.nav__item.is-active::before { background: var(--secondary); }
+html[data-theme="dark"] .nav__item.is-active { color: #fff; }
+
+/* Correção: o selo "1 novo" não quebra em duas linhas */
+.nav__count { white-space: nowrap; }
+
+/* ---------- Meu status (menu lateral) ---------- */
+.my-status {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  text-align: left;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background: var(--card);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+.my-status:hover { border-color: var(--secondary); box-shadow: var(--shadow-sm); }
+.my-status__label { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-mute); }
+.my-status__hint { font-size: 12px; color: var(--text-soft); line-height: 1.4; }
+.my-status__go { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--inspire); }
+.my-status__go svg { transform: rotate(-90deg); }
+
+/* ---------- Início ---------- */
+.hello {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-5) var(--sp-6);
+  margin-bottom: var(--sp-5);
+  border-radius: var(--r-xl);
+  background: var(--inspire-grad);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+.hello__title { font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+.hello__text { font-size: 14px; opacity: .92; margin-top: 4px; }
+.hello__text strong { font-weight: 700; }
+.hello .btn--ghost { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.35); color: #fff; }
+.hello .btn--ghost:hover:not(:disabled) { background: rgba(255,255,255,.24); color: #fff; border-color: #fff; }
+
+.today-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+}
+.today-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-xs);
+  padding: var(--sp-4) var(--sp-5);
+  min-width: 0;
+}
+.today-card__head { display: flex; align-items: center; gap: 10px; margin-bottom: var(--sp-3); }
+.today-card__head h3 { font-size: 15px; font-weight: 700; color: var(--primary); flex: 1; }
+.today-card__icon { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--primary-soft); color: var(--inspire); flex: none; }
+.today-card__count { font-size: 12px; font-weight: 600; color: var(--text-mute); }
+.today-card__count.is-alert { background: var(--danger); color: #fff; border-radius: var(--r-full); padding: 2px 8px; }
+.today-card__empty { font-size: 13px; color: var(--text-mute); padding: var(--sp-3) 0; }
+.today-card__body { display: grid; gap: 2px; }
+
+.today-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  width: calc(100% + 20px);
+  border-radius: var(--r-md);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: background var(--fast) var(--ease);
+}
+.today-row:hover { background: var(--surface-2); }
+.today-row__main { flex: 1; min-width: 0; display: grid; }
+.today-row__main strong { font-size: 13.5px; font-weight: 600; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.today-row__main small { font-size: 12px; color: var(--text-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.today-row__side { display: grid; justify-items: end; gap: 2px; color: var(--text-mute); }
+.today-row__side small { font-size: 11px; color: var(--text-mute); }
+.today-row__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dot); flex: none; margin: 0 4px; }
+.today-row__date {
+  width: 42px; flex: none; display: grid; justify-items: center; line-height: 1.05;
+  padding: 5px 0; border-radius: 10px; font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--dot); background: color-mix(in srgb, var(--dot) 12%, transparent);
+}
+.today-row__date b { font-size: 16px; letter-spacing: 0; }
+
+.mini-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mini-link {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  padding: 8px 10px; border-radius: var(--r-md);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; font-weight: 500; color: var(--primary); text-decoration: none;
+  transition: border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.mini-link:hover { border-color: var(--secondary); transform: translateY(-1px); }
+.mini-link__icon { position: relative; width: 18px; height: 18px; display: grid; place-items: center; color: var(--text-mute); flex: none; }
+.mini-link__icon img { position: absolute; width: 16px; height: 16px; border-radius: 3px; background: var(--card); }
+.mini-link__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+.mini-link__star { color: var(--secondary); }
+.mini-link__star svg { fill: currentColor; }
+
+/* ---------- Equipe: filtros recolhíveis no celular ---------- */
+.filters__toggle { display: none; }
+
+/* ---------- Busca geral ---------- */
+.search__results {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(440px, 92vw);
+  max-height: 70vh;
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--sp-2);
+  z-index: 60;
+}
+.search__results[hidden] { display: none; }
+.sr-group + .sr-group { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 6px; }
+.sr-group__title { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-mute); padding: 6px 10px; }
+.sr-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 8px 10px; border-radius: var(--r-md);
+  text-align: left; font: inherit; color: inherit; text-decoration: none;
+}
+.sr-item:hover { background: var(--surface-2); }
+.sr-item > span:not(.badge):not(.sr-item__icon) { flex: 1; min-width: 0; display: grid; }
+.sr-item strong { font-size: 13.5px; font-weight: 600; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-item small { font-size: 12px; color: var(--text-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-item__icon { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--surface-2); color: var(--inspire); flex: none; }
+.sr-empty { padding: var(--sp-4); font-size: 13px; color: var(--text-mute); text-align: center; }
+
+/* ---------- Calendário ---------- */
+.cal-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-5); align-items: start; }
+.cal-side { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5); position: sticky; top: calc(var(--header-h) + 16px); }
+.cal-side__title { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-mute); margin-bottom: var(--sp-3); }
+.cal { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-xs); overflow: hidden; }
+.cal__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--border); }
+.cal__head h3 { font-size: 18px; font-weight: 700; color: var(--primary); }
+.cal__head h3 span { font-weight: 500; color: var(--text-mute); }
+.cal__nav { display: flex; align-items: center; gap: 6px; }
+.icon-btn--sm { width: 34px; height: 34px; }
+.cal__nav .icon-btn svg { transform: rotate(90deg); }
+.cal__nav .icon-btn.is-next svg { transform: rotate(-90deg); }
+.cal__week, .cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal__week span { padding: 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-mute); text-align: center; border-bottom: 1px solid var(--border); }
+.cal__day { min-height: 108px; padding: 6px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); min-width: 0; }
+.cal__day:nth-child(7n) { border-right: 0; }
+.cal__day.is-out { background: var(--surface-2); }
+.cal__day.is-out .cal__num span { color: var(--text-mute); opacity: .6; }
+.cal__num { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.cal__num span { font-size: 12.5px; font-weight: 600; color: var(--text-soft); width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; }
+.cal__day.is-today .cal__num span { background: var(--inspire); color: #fff; }
+.cal__add { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: var(--text-mute); opacity: 0; transition: opacity var(--fast) var(--ease); }
+.cal__day:hover .cal__add { opacity: 1; }
+.cal__add:hover { background: var(--primary-soft); color: var(--inspire); }
+.cal__items { display: grid; gap: 3px; }
+.cal__item {
+  display: block; width: 100%; text-align: left; font: inherit;
+  font-size: 11.5px; line-height: 1.3; padding: 3px 6px; border-radius: 6px;
+  color: color-mix(in srgb, var(--item) 80%, #000); background: color-mix(in srgb, var(--item) 14%, transparent);
+  border-left: 3px solid var(--item);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+html[data-theme="dark"] .cal__item { color: #fff; background: color-mix(in srgb, var(--item) 32%, transparent); }
+.cal__item b { font-weight: 700; }
+.cal__more { font-size: 11px; color: var(--text-mute); padding-left: 4px; }
+
+/* ---------- Formulários: caixas de seleção e senha ---------- */
+.check { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--text); cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--inspire); }
+.check svg { vertical-align: -2px; }
+.pass-field { position: relative; }
+.pass-field input { width: 100%; padding-right: 42px; }
+.pass-field__eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: var(--text-mute); }
+.pass-field__eye:hover { background: var(--surface-2); color: var(--primary); }
+.btn--danger-text { color: var(--danger) !important; }
+
+/* ---------- Atalhos: login e senha no cartão ---------- */
+.cred { position: relative; z-index: 2; display: grid; gap: 4px; margin: 2px 0 10px; padding: 8px 10px; border-radius: var(--r-md); background: var(--surface-2); border: 1px dashed var(--border); }
+.cred__row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cred__label { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--text-mute); width: 64px; flex: none; }
+.cred__value { flex: 1; min-width: 0; font-size: 12.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: all; }
+.cred__value--secret { font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace; letter-spacing: .04em; }
+.cred__btn { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; color: var(--text-mute); flex: none; }
+.cred__btn:hover { background: var(--card); color: var(--inspire); }
+.shortcut[draggable="true"] { cursor: grab; }
+.shortcut.is-dragging, .folder-card.is-dragging { opacity: .45; transform: scale(.98); }
+.folder-card[draggable="true"] { cursor: grab; }
+
+/* ---------- Comunicados: anexos e fixados ---------- */
+.anexos { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; position: relative; z-index: 2; }
+.anexo-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: var(--r-full);
+  font-size: 12px; font-weight: 500; text-decoration: none;
+  color: var(--inspire); background: var(--primary-soft); border: 1px solid transparent;
+}
+a.anexo-chip:hover { border-color: var(--secondary); }
+.anexo-chip button { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; color: var(--text-mute); }
+.anexo-chip button:hover { background: var(--danger-soft); color: var(--danger); }
+.anexos-edit { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.anexos-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.notice--pinned { box-shadow: 0 0 0 2px color-mix(in srgb, var(--secondary) 45%, transparent), var(--shadow-sm); }
+.notice__pin { display: inline-grid; place-items: center; color: var(--secondary); margin-right: 6px; vertical-align: -2px; }
+
+.header__title { min-width: 0; }
+.header__title p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notice .anexos { flex-direction: row; }
+
+/* ---------- Menu do rodapé (celular) ---------- */
+.bottom-nav { display: none; }
+
+@media (max-width: 1100px) {
+  .cal-layout { grid-template-columns: 1fr; }
+  .cal-side { position: static; }
+}
+
+@media (max-width: 720px) {
+  .today-grid { grid-template-columns: 1fr; }
+  .hello { flex-direction: column; align-items: flex-start; padding: var(--sp-4) var(--sp-5); }
+  .hello__title { font-size: 19px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--sp-3); }
+  .kpi { padding: var(--sp-3) var(--sp-4) !important; }
+  .filters__toggle { display: inline-flex; margin-left: auto; }
+  #teamFilters .chips { display: flex; flex-wrap: wrap; align-items: center; }
+  #teamFilters:not(.is-open) .filters__row { display: none; }
+  .search { width: auto; flex: 1; min-width: 0; }
+  .search__results { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
+  .cal__day { min-height: 64px; padding: 3px; }
+  .cal__item { font-size: 0; padding: 0; height: 6px; border-left: 0; border-radius: 3px; background: var(--item); }
+  .cal__item b { display: none; }
+  .cal__add { opacity: 1; width: 18px; height: 18px; }
+  .cal__head { padding: var(--sp-3) var(--sp-4); }
+  .mini-links { grid-template-columns: 1fr; }
+
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 24px rgba(0, 61, 107, .08);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav__item { display: grid; justify-items: center; gap: 3px; padding: 6px 0; font: inherit; font-size: 10.5px; font-weight: 600; color: var(--text-mute); border-radius: 12px; }
+  .bottom-nav__item svg { width: 22px; height: 22px; stroke-width: 1.8; }
+  .bottom-nav__item.is-active { color: var(--inspire); background: var(--primary-soft); }
+  .content { padding-bottom: 96px !important; }
+}
+
+@media print {
+  .bottom-nav, .search__results, .hello, .today-grid { display: none !important; }
+}
   </style>
 
   <script>
@@ -3314,7 +3750,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         <img id="authLogo" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Editora Inspire" hidden>
         <span class="brand__mark" id="authMark" aria-hidden="true">EI</span>
         <span></span>
-        <div>Presence<small>Gestão da equipe</small></div>
+        <div>Gestão Inspire<small>Painel da equipe</small></div>
       </div>
 
       <!-- Entrar -->
@@ -3450,7 +3886,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       <div class="brand">
         <img class="brand__logo" id="brandLogo" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Editora Inspire" hidden>
         <span class="brand__mark" id="brandMark" aria-hidden="true">EI</span>
-        <span class="brand__name">Presence<small>Gestão da equipe</small></span>
+        <span class="brand__name">Gestão Inspire<small>Painel da equipe</small></span>
       </div>
 
       <nav class="nav" aria-label="Navegação principal">
@@ -3458,7 +3894,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
         <button class="nav__item is-active" data-view="dashboard">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-          Visão geral
+          Início
         </button>
 
         <button class="nav__item" data-view="equipe">
@@ -3477,6 +3913,12 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
           Reuniões
           <span class="nav__count" id="navCountMeetings">0</span>
+        </button>
+
+        <button class="nav__item" data-view="calendario">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="M8 15h2M14 15h2M8 18h2"/></svg>
+          Calendário
+          <span class="nav__count" id="navCountEvents">0</span>
         </button>
 
         <button class="nav__item" data-view="organograma">
@@ -3501,12 +3943,35 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       </nav>
 
       <div class="sidebar__footer">
-        <div class="presence-hint">
-          <div class="presence-hint__title">Saiu sem avisar?</div>
-          <p class="presence-hint__text">Atualize o status pela tela de Administração. O painel muda na hora, para todo mundo.</p>
-        </div>
+        <button class="my-status" id="myStatusCard" data-action="my-status" title="Atualizar meu status">
+          <span class="my-status__label">Seu status</span>
+        </button>
       </div>
     </aside>
+
+    <!-- ================= Menu do rodapé (celular) ================= -->
+    <nav class="bottom-nav" aria-label="Navegação rápida">
+      <button class="bottom-nav__item is-active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>
+        <span>Início</span>
+      </button>
+      <button class="bottom-nav__item" data-view="comunicados">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l3.5 4.5a1 1 0 0 0 1.8-.6V6.1a1 1 0 0 0-1.8-.6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8a4 4 0 0 1 0 8"/></svg>
+        <span>Avisos</span>
+      </button>
+      <button class="bottom-nav__item" data-view="reunioes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+        <span>Reuniões</span>
+      </button>
+      <button class="bottom-nav__item" data-view="atalhos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+        <span>Atalhos</span>
+      </button>
+      <button class="bottom-nav__item" id="bottomMore">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>Mais</span>
+      </button>
+    </nav>
 
     <!-- ================= Conteúdo ================= -->
     <div class="main">
@@ -3522,9 +3987,10 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
         <div class="header__spacer"></div>
 
-        <div class="search" id="searchBox" hidden>
+        <div class="search" id="searchBox">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="search" type="search" placeholder="Buscar por nome, cargo, equipe…  (tecle /)" aria-label="Buscar colaborador">
+          <input id="search" type="search" autocomplete="off" placeholder="Buscar em tudo…  (tecle /)" aria-label="Buscar pessoas, comunicados, reuniões, eventos e atalhos">
+          <div class="search__results" id="searchResults" hidden></div>
         </div>
 
         <button class="sync" id="sync" data-state="syncing" title="Clique para buscar dados atualizados">
@@ -3556,6 +4022,10 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
             <button class="menu-item" data-menu="diagnose" role="menuitem" data-admin-only>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 20h.01"/><path d="M12 4v4"/></svg>
               Testar conexão
+            </button>
+            <button class="menu-item" data-menu="my-status" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              Meu status
             </button>
             <button class="menu-item" data-menu="password" role="menuitem">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -3589,20 +4059,36 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
       <main class="content">
         <div class="print-header">
-          <h1>Equipe Inspire — quem está disponível</h1>
+          <h1>Gestão Inspire — quem está disponível</h1>
           <p id="printDate">—</p>
         </div>
 
         <!-- ========== Visão geral ========== -->
         <section class="view is-active" id="view-dashboard">
+          <div id="myStatusBar"></div>
           <div id="birthdayNotice"></div>
           <div id="highlight"></div>
-          <div id="birthdays"></div>
           <div id="meetingStrip"></div>
+          <div class="today-grid" id="todayGrid"></div>
+          <div id="birthdays"></div>
+        </section>
+
+        <!-- ========== Equipe ========== -->
+        <section class="view" id="view-equipe">
+          <div class="view-actions">
+              <button class="btn btn--ghost" data-action="import" data-edit-only>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21V9"/><path d="m7 13 5-5 5 5"/><path d="M4 4h16"/></svg>
+                Importar Excel
+              </button>
+              <button class="btn btn--ghost" data-action="export-csv">Exportar CSV</button>
+
+            </div>
+
           <div class="kpis" id="kpis"></div>
 
-          <div class="filters">
+          <div class="filters" id="teamFilters">
             <div class="chips" id="chips"></div>
+            <button class="btn btn--ghost btn--sm filters__toggle" id="filtersToggle" type="button">Filtros</button>
             <div class="filters__row">
               <div class="field">
                 <span class="field__label">Departamento</span>
@@ -3650,20 +4136,10 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
           </div>
 
           <div class="grid" id="employeeGrid"></div>
-        </section>
 
-        <!-- ========== Equipe ========== -->
-        <section class="view" id="view-equipe">
-          <div class="view-actions">
-              <button class="btn btn--ghost" data-action="import" data-edit-only>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21V9"/><path d="m7 13 5-5 5 5"/><path d="M4 4h16"/></svg>
-                Importar Excel
-              </button>
-              <button class="btn btn--ghost" data-action="export-csv">Exportar CSV</button>
+          <div style="height:var(--sp-6)"></div>
 
-            </div>
-
-          <div class="table-wrap">
+          <div class="table-wrap" data-edit-only>
             <div class="table-wrap__head">
               <div>
                 <h3>Todos os colaboradores</h3>
@@ -3727,6 +4203,23 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
           <div class="agenda" id="agenda"></div>
         </section>
 
+        <!-- ========== Calendário da editora ========== -->
+        <section class="view" id="view-calendario">
+          <div class="view-actions">
+              <button class="btn btn--primary" data-action="new-event">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                Novo evento
+              </button>
+            </div>
+          <div class="filters" style="padding:var(--sp-3) var(--sp-4)">
+            <div class="chips" id="eventChips"></div>
+          </div>
+          <div class="cal-layout">
+            <div id="eventCalendar"></div>
+            <aside class="cal-side" id="eventUpcoming"></aside>
+          </div>
+        </section>
+
         <!-- ========== Organograma ========== -->
         <section class="view" id="view-organograma">
           
@@ -3742,21 +4235,19 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         <!-- ========== Atalhos ========== -->
         <section class="view" id="view-atalhos">
           <div class="view-actions">
-              <button class="btn btn--ghost" data-action="categories" data-edit-only>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
-                Categorias
+              <button class="btn btn--ghost" data-action="new-folder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg>
+                Nova pasta
               </button>
-              <button class="btn btn--primary" data-action="new-link" data-edit-only>
+              <button class="btn btn--primary" data-action="new-link">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                 Adicionar atalho
               </button>
             </div>
 
-          <div class="filters" style="padding:var(--sp-3) var(--sp-4)">
-            <div class="chips" id="linkChips"></div>
-          </div>
+          <nav class="crumbs" id="linkCrumbs" aria-label="Caminho da pasta"></nav>
 
-          <div class="shortcuts" id="linkGrid"></div>
+          <div id="linkGrid"></div>
         </section>
 
         <!-- ========== Contas de acesso ========== -->
@@ -3860,6 +4351,56 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
   const categoryNames = () => getCategories().map((category) => category.nome);
 
   const softColor = (hex) => `${hex}22`;
+
+  // ---------- Pastas de atalho ----------
+  // As pastas moram na tabela categorias_atalho; parent_id liga uma à outra.
+  const folderById = (id) => (id ? CATEGORY_REGISTRY.find((item) => item.id === id) : null) || null;
+  function folderChildren(parentId) {
+    return getCategories().filter((item) => (item.parent_id || null) === (parentId || null));
+  }
+  function folderPath(id) {
+    const caminho = [];
+    const vistos = new Set();
+    let atual = folderById(id);
+    while (atual && !vistos.has(atual.id)) {
+      vistos.add(atual.id);
+      caminho.unshift(atual);
+      atual = folderById(atual.parent_id);
+    }
+    return caminho;
+  }
+  const folderLabel = (id) => folderPath(id).map((item) => item.nome).join(" › ");
+  function folderDescendants(id) {
+    const ids = new Set([id]);
+    let cresceu = true;
+    while (cresceu) {
+      cresceu = false;
+      CATEGORY_REGISTRY.forEach((item) => {
+        if (item.parent_id && ids.has(item.parent_id) && !ids.has(item.id)) { ids.add(item.id); cresceu = true; }
+      });
+    }
+    return ids;
+  }
+  /** Pasta do atalho. Atalhos antigos só traziam o nome da categoria. */
+  function linkFolderId(link) {
+    if (link.pasta_id && folderById(link.pasta_id)) return link.pasta_id;
+    const achada = CATEGORY_REGISTRY.find((item) => slugify(item.nome) === slugify(link.categoria || ""));
+    return achada ? achada.id : null;
+  }
+  /** Árvore em lista, para os seletores: "Design", "— Projetos"… */
+  function folderOptions(selected = null, excluir = null) {
+    const fora = excluir ? folderDescendants(excluir) : new Set();
+    const linhas = [`<option value="" ${!selected ? "selected" : ""}>Atalhos (início)</option>`];
+    const desce = (parentId, nivel) => {
+      folderChildren(parentId).forEach((item) => {
+        if (fora.has(item.id)) return;
+        linhas.push(`<option value="${escapeHtml(item.id)}" ${item.id === selected ? "selected" : ""}>${"— ".repeat(nivel)}${escapeHtml(item.nome)}</option>`);
+        desce(item.id, nivel + 1);
+      });
+    };
+    desce(null, 1);
+    return linhas.join("");
+  }
 
   function linkMeta(name) {
     const found = CATEGORY_REGISTRY.find((category) => slugify(category.nome) === slugify(name || ""));
@@ -4038,7 +4579,10 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     if (diff <= 0) return "Hoje";
     if (diff === 1) return "Ontem";
     if (diff < 7) return `Há ${diff} dias`;
-    if (diff < 30) return `Há ${Math.floor(diff / 7)} semanas`;
+    if (diff < 30) {
+      const semanas = Math.floor(diff / 7);
+      return `Há ${semanas} semana${semanas === 1 ? "" : "s"}`;
+    }
     return formatDate(date);
   }
 
@@ -4138,7 +4682,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       id: "auto_aniversario",
       titulo,
       mensagem: `${mensagem}\n\nPasse na mesa, mande uma mensagem, faça barulho. 🎂`,
-      autor: "Inspire Presence",
+      autor: "Gestão Inspire",
       data: new Date().toISOString(),
       prioridade: "Alta",
       areas: [],
@@ -4788,6 +5332,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
   const createLink = (data) => call("links.create", data);
   const updateLink = (data) => call("links.update", data);
   const deleteLink = (id) => call("links.delete", { id });
+  const favoriteLink = (id, favorito) => call("links.favorite", { id, favorito });
 
   // ---- Reuniões ----
   const loadMeetings = async () => ({ items: (await call("meetings.list")) || [] });
@@ -4924,6 +5469,11 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     external: '<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/>',
     star: '<path d="m12 3 2.7 5.6 6.3.9-4.5 4.3 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.5l6.3-.9z"/>',
+    copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+    pin: '<path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/>',
+    clip: '<path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>',
+    file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',
+    user2: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/>',
     mapPin: '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
     userPlus: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 12-4.9"/><path d="M17 14v6M14 17h6"/>',
@@ -5170,16 +5720,24 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       </div>`
       : `<p class="notice__msg">${escapeHtml(announcement.mensagem)}</p>`;
 
+    const anexos = !selado && (announcement.anexos || []).length ? `
+      <div class="anexos">${announcement.anexos.map((a) => {
+        const href = a.url ? hrefDe(a.url) : a.link;
+        return href ? `<a class="anexo-chip" href="${escapeHtml(href)}" target="_blank" rel="noopener">${icon(a.url ? "link" : "file", 13)} ${escapeHtml(a.nome)}</a>` : "";
+      }).join("")}</div>` : "";
+    const faltam = total ? Math.max(0, total - (announcement.leituras || []).length) : 0;
+
     return `
-    <article class="notice ${selado ? "notice--locked" : ""}"
+    <article class="notice ${selado ? "notice--locked" : ""} ${announcement.fixado ? "notice--pinned" : ""}"
              ${selado ? `data-action="open-notice" data-id="${escapeHtml(announcement.id)}"` : ""}
              style="--status-color:${meta.color};animation-delay:${Math.min(index * 50, 300)}ms${archived ? ";opacity:.72" : ""}">
       <div class="notice__head">
-        <h3 class="notice__title">${escapeHtml(announcement.titulo)}</h3>
+        <h3 class="notice__title">${announcement.fixado ? `<span class="notice__pin" title="Fixado no topo">${icon("pin", 14)}</span>` : ""}${escapeHtml(announcement.titulo)}</h3>
         ${priorityBadge(announcement.prioridade)}
       </div>
       ${(announcement.areas || []).length ? `<div class="tags">${announcement.areas.map(areaTag).join("")}</div>` : ""}
       ${corpo}
+      ${anexos}
       <div class="notice__foot" style="gap:8px">
         ${readChips(announcement, total)}
       </div>
@@ -5190,6 +5748,8 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         ${prazoLabel ? `<span class="dot"></span><span>${escapeHtml(prazoLabel)}</span>` : ""}
         ${admin ? `
           <span class="notice__admin">
+            ${!archived && faltam ? `<button data-action="remind-notice" data-id="${escapeHtml(announcement.id)}" title="Lembrar quem ainda não leu (${faltam})">${icon("bell", 14)}</button>` : ""}
+            <button data-action="pin-notice" data-id="${escapeHtml(announcement.id)}" title="${announcement.fixado ? "Soltar do topo" : "Fixar no topo"}">${icon("pin", 14)}</button>
             <button data-action="edit-notice" data-id="${escapeHtml(announcement.id)}" title="Editar comunicado">${icon("edit", 14)}</button>
             <button data-action="delete-notice" data-id="${escapeHtml(announcement.id)}" title="Excluir comunicado">${icon("trash", 14)}</button>
           </span>` : ""}
@@ -5197,13 +5757,18 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     </article>`;
   }
 
-  function linkCard(link, index = 0, admin = false) {
-    const meta = linkMeta(link.categoria);
+  function linkCard(link, index = 0, admin = false, mostrarCaminho = false) {
+    const pasta = folderById(linkFolderId(link));
+    const meta = pasta
+      ? { color: pasta.cor, soft: softColor(pasta.cor), icon: pasta.icone }
+      : linkMeta(link.categoria);
     const url = hrefDe(link.url);
     const favicon = faviconOf(link.url);
+    const arrastavel = !mostrarCaminho;
     return `
-    <article class="shortcut" style="--status-color:${meta.color};--status-soft:${meta.soft};animation-delay:${Math.min(index * 40, 320)}ms" data-id="${escapeHtml(link.id)}">
-      <a class="shortcut__hit" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(link.titulo)}"></a>
+    <article class="shortcut ${link.login || link.tem_senha ? "has-cred" : ""}" style="--status-color:${meta.color};--status-soft:${meta.soft};animation-delay:${Math.min(index * 40, 320)}ms" data-id="${escapeHtml(link.id)}"
+             ${arrastavel ? `draggable="true" data-drag-id="${escapeHtml(link.id)}" data-drag-kind="atalho"` : ""}>
+      <a class="shortcut__hit" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(link.titulo)}" data-uso="${escapeHtml(link.id)}" draggable="false"></a>
 
       <div class="shortcut__icon">
         ${favicon ? `<img src="${escapeHtml(favicon)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
@@ -5214,13 +5779,33 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         <div class="shortcut__title">${escapeHtml(link.titulo)}</div>
         <div class="shortcut__domain">${escapeHtml(domainOf(link.url))}</div>
         ${link.descricao ? `<p class="shortcut__desc">${escapeHtml(link.descricao)}</p>` : ""}
-        <span class="tag" style="--tag-color:${meta.color};--tag-soft:${meta.soft}">${escapeHtml(link.categoria)}</span>
+        ${link.login || link.tem_senha ? `
+          <div class="cred">
+            ${link.login ? `
+              <div class="cred__row">
+                <span class="cred__label">${icon("user2", 12)} Login</span>
+                <span class="cred__value">${escapeHtml(link.login)}</span>
+                <button class="cred__btn" data-action="copy-login" data-id="${escapeHtml(link.id)}" title="Copiar login">${icon("copy", 14)}</button>
+              </div>` : ""}
+            ${link.tem_senha ? `
+              <div class="cred__row">
+                <span class="cred__label">${icon("key", 12)} Senha</span>
+                <span class="cred__value cred__value--secret" data-senha-de="${escapeHtml(link.id)}">••••••••</span>
+                <button class="cred__btn" data-action="show-password" data-id="${escapeHtml(link.id)}" title="Mostrar senha">${icon("eye", 14)}</button>
+                <button class="cred__btn" data-action="copy-password" data-id="${escapeHtml(link.id)}" title="Copiar senha">${icon("copy", 14)}</button>
+              </div>` : ""}
+          </div>` : ""}
+        ${mostrarCaminho && pasta ? `<span class="tag" style="--tag-color:${meta.color};--tag-soft:${meta.soft}">${icon("folder", 11)} ${escapeHtml(folderLabel(pasta.id))}</span>` : ""}
       </div>
 
       <span class="shortcut__go">${icon("external", 15)}</span>
 
+      <button class="shortcut__star ${link.favorito ? "is-on" : ""}" data-action="fav-link" data-id="${escapeHtml(link.id)}"
+              title="${link.favorito ? "Tirar dos favoritos" : "Marcar como favorito"}" aria-pressed="${link.favorito ? "true" : "false"}">${icon("star", 15)}</button>
+
       ${admin ? `
         <div class="shortcut__admin">
+          <button data-action="copy-link" data-id="${escapeHtml(link.id)}" title="Copiar link">${icon("copy", 14)}</button>
           <button data-action="edit-link" data-id="${escapeHtml(link.id)}" title="Editar atalho">${icon("edit", 14)}</button>
           <button data-action="delete-link" data-id="${escapeHtml(link.id)}" title="Excluir atalho">${icon("trash", 14)}</button>
         </div>` : ""}
@@ -5467,6 +6052,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         <div class="meet__meta">
           ${meeting.local ? `<span>${icon("mapPin", 13)} ${escapeHtml(meeting.local)}</span>` : ""}
           ${link ? `<a href="${escapeHtml(hrefDe(link))}" target="_blank" rel="noopener">${icon("video", 13)} Entrar na chamada</a>` : ""}
+          ${gcalUrl(meeting) && meeting.status !== "Cancelada" ? `<a href="${escapeHtml(gcalUrl(meeting))}" target="_blank" rel="noopener">${icon("calendar", 13)} Adicionar ao Google Agenda</a>` : ""}
         </div>
 
         ${ata ? `
@@ -5984,6 +6570,26 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       </div>
 
       <div class="field span-2">
+        <span class="field__label">Anexos e links</span>
+        <div class="anexos-edit" id="anexosList"></div>
+        <div class="anexos-add">
+          <label class="btn btn--ghost btn--sm">
+            ${icon("clip", 14)} Anexar arquivo
+            <input type="file" id="anexoFile" multiple hidden accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip">
+          </label>
+          <input id="anexoLinkNome" placeholder="Nome do link (opcional)" style="flex:1;min-width:140px">
+          <input id="anexoLinkUrl" placeholder="Cole um link" style="flex:1.4;min-width:160px">
+          <button type="button" class="btn btn--ghost btn--sm" id="anexoLinkAdd">${icon("plus", 14)} Link</button>
+        </div>
+        <span class="field__hint">PDF, imagem ou planilha de até 10 MB cada.</span>
+      </div>
+
+      <label class="check span-2">
+        <input type="checkbox" name="fixado" data-single="1" ${announcement.fixado ? "checked" : ""}>
+        <span>${icon("pin", 14)} Fixar no topo do mural</span>
+      </label>
+
+      <div class="field span-2">
         <span class="field__label">Áreas envolvidas</span>
         <div class="tag-picker" id="areaPicker">
           ${checkboxes || '<span class="muted" style="font-size:12.5px">Nenhum departamento cadastrado ainda — crie a primeira etiqueta abaixo.</span>'}
@@ -6068,6 +6674,10 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         ? `<div class="tags" style="margin-bottom:14px">${announcement.areas.map(areaTag).join("")}</div>` : ""}
 
       <div class="reader-doc__msg">${escapeHtml(announcement.mensagem)}</div>
+      ${(announcement.anexos || []).length ? `<div class="anexos" style="margin-top:14px">${announcement.anexos.map((a) => {
+        const href = a.url ? hrefDe(a.url) : a.link;
+        return href ? `<a class="anexo-chip" href="${escapeHtml(href)}" target="_blank" rel="noopener">${icon(a.url ? "link" : "file", 13)} ${escapeHtml(a.nome)}</a>` : "";
+      }).join("")}</div>` : ""}
 
       <div class="reader-doc__seal">
         ${icon(jaLido ? "check" : "lock", 15)}
@@ -6211,10 +6821,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
   function linkFormBody(link = {}) {
     const value = (key) => escapeHtml(link[key] || "");
-    const names = categoryNames();
-    const current = link.categoria || names[0] || "Outro";
-    const options = names
-      .map((category) => `<option value="${escapeHtml(category)}" ${category === current ? "selected" : ""}>${escapeHtml(category)}</option>`).join("");
+    const pastaAtual = link.id ? linkFolderId(link) : (link.pasta_id || null);
 
     return `
     <form class="form-grid" id="linkForm" novalidate>
@@ -6237,9 +6844,23 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       </div>
 
       <div class="field">
-        <label class="field__label" for="l-cat">Categoria</label>
-        <select id="l-cat" name="categoria">${options}</select>
-        <button type="button" class="link-btn" id="manageCategories">${icon("settings", 12)} Gerenciar categorias</button>
+        <label class="field__label" for="l-pasta">Pasta</label>
+        <select id="l-pasta" name="pasta_id">${folderOptions(pastaAtual)}</select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="l-login">Login / usuário (opcional)</label>
+        <input id="l-login" name="login" value="${value("login")}" autocomplete="off" placeholder="Ex.: comunicacao@editorainspire.com.br">
+      </div>
+      <div class="field">
+        <label class="field__label" for="l-senha">Senha (opcional)</label>
+        <div class="pass-field">
+          <input id="l-senha" name="senha" type="password" autocomplete="new-password"
+                 placeholder="${link.tem_senha ? "•••••••• (deixe em branco para manter)" : "Senha do acesso"}">
+          <button type="button" class="pass-field__eye" id="toggleSenha" title="Mostrar o que digitei">${icon("eye", 15)}</button>
+        </div>
+        <span class="field__hint">Fica guardada criptografada. Só aparece para quem está logado.</span>
+        ${link.tem_senha ? `<label class="check" style="margin-top:6px"><input type="checkbox" name="limparSenha" data-single="1"><span>Apagar a senha salva</span></label>` : ""}
       </div>
 
       <div class="field">
@@ -6282,7 +6903,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
   function categoryFormBody(category = {}) {
     const cor = category.cor || CATEGORY_COLORS[0];
-    const icone = category.icone || "link";
+    const icone = category.icone && category.icone !== "link" ? category.icone : "folder";
     const swatches = CATEGORY_COLORS.map((color) => `
     <label class="swatch ${color === cor ? "is-on" : ""}" style="--sw:${color}">
       <input type="radio" name="cor" value="${color}" ${color === cor ? "checked" : ""}>
@@ -6299,7 +6920,12 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
       <div class="field span-2">
         <label class="field__label" for="c-nome">Nome</label>
-        <input id="c-nome" name="nome" value="${escapeHtml(category.nome || "")}" placeholder="Ex.: Jurídico" required>
+        <input id="c-nome" name="nome" value="${escapeHtml(category.nome || "")}" placeholder="Ex.: Projetos" required>
+      </div>
+
+      <div class="field span-2">
+        <label class="field__label" for="c-parent">Dentro de</label>
+        <select id="c-parent" name="parent_id">${folderOptions(category.parent_id || null, category.id || null)}</select>
       </div>
 
       <div class="field span-2">
@@ -6426,7 +7052,9 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       </div>
       <div class="field" id="localField">
         <label class="field__label" for="m-local">Local / sala</label>
-        <input id="m-local" name="local" value="${value("local")}" placeholder="Ex.: Sala 2">
+        <input id="m-local" name="local" value="${value("local")}" placeholder="Ex.: Sala 2" list="dl-salas">
+        <datalist id="dl-salas">${[...new Set(state.meetings.map((m) => (m.local || "").trim()).filter(Boolean))].sort().map((l) => `<option value="${escapeHtml(l)}"></option>`).join("")}</datalist>
+        <span class="field__hint">Duas reuniões presenciais não podem usar a mesma sala no mesmo horário.</span>
       </div>
       <div class="field span-2" id="linkField">
         <label class="field__label" for="m-link">Link da chamada</label>
@@ -6853,7 +7481,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
     const { active, archived } = splitNotices(filtered);
     const porData = (a, b) => new Date(b.criado_em || b.data || 0) - new Date(a.criado_em || a.data || 0);
-    active.sort(porData);
+    active.sort((a, b) => (Number(Boolean(b.fixado)) - Number(Boolean(a.fixado))) || porData(a, b));
     archived.sort(porData);
 
     if (!active.length && !archived.length && !automatic) {
@@ -6900,56 +7528,95 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     container.innerHTML = announcement ? birthdayNoticeCard(announcement) : "";
   }
 
-  function renderLinkChips(links, activeCategory) {
-    const container = document.getElementById("linkChips");
-    if (!container) return;
-    const counts = new Map();
-    links.forEach((link) => counts.set(link.categoria, (counts.get(link.categoria) || 0) + 1));
-
-    const chips = [`
-    <button class="chip ${!activeCategory ? "is-active" : ""}" data-cat="">
-      Todos <span class="chip__count">${links.length}</span>
-    </button>`];
-    getCategories().forEach((category) => {
-      const count = counts.get(category.nome) || 0;
-      if (!count) return;
-      chips.push(`
-      <button class="chip ${activeCategory === category.nome ? "is-active" : ""}"
-              style="--status-color:${category.cor};--status-soft:${softColor(category.cor)}" data-cat="${escapeHtml(category.nome)}">
-        <span class="chip__dot"></span>${escapeHtml(category.nome)} <span class="chip__count">${count}</span>
-      </button>`);
+  function renderLinkCrumbs(folderId, search) {
+    const nav = document.getElementById("linkCrumbs");
+    if (!nav) return;
+    const caminho = folderPath(folderId);
+    const partes = [`<button class="crumbs__item ${caminho.length ? "" : "is-current"}" data-action="open-folder" data-id="">${icon("home", 14)} Atalhos</button>`];
+    caminho.forEach((item, i) => {
+      const ultima = i === caminho.length - 1;
+      partes.push(`<span class="crumbs__sep">${icon("chevron", 13)}</span>`);
+      partes.push(`<button class="crumbs__item ${ultima ? "is-current" : ""}" data-action="open-folder" data-id="${escapeHtml(item.id)}">${escapeHtml(item.nome)}</button>`);
     });
-    container.innerHTML = chips.join("");
+    if (slugify(search || "")) partes.push(`<span class="crumbs__note">Buscando em todas as pastas</span>`);
+    else partes.push(`<span class="crumbs__note">Arraste os cartões para mudar a ordem</span>`);
+    nav.innerHTML = partes.join("");
   }
 
-  function renderLinks(links, admin, activeCategory, search) {
+  function folderCard(folder, links, index = 0, arrastar = true) {
+    const ids = folderDescendants(folder.id);
+    const qtdAtalhos = links.filter((link) => ids.has(linkFolderId(link))).length;
+    const qtdPastas = ids.size - 1;
+    const meta = [
+      `${qtdAtalhos} atalho${qtdAtalhos === 1 ? "" : "s"}`,
+      qtdPastas ? `${qtdPastas} pasta${qtdPastas === 1 ? "" : "s"}` : ""
+    ].filter(Boolean).join(" · ");
+    return `
+    <article class="folder-card" style="--status-color:${escapeHtml(folder.cor)};--status-soft:${escapeHtml(softColor(folder.cor))};animation-delay:${Math.min(index * 40, 320)}ms"
+             ${arrastar ? `draggable="true" data-drag-id="${escapeHtml(folder.id)}" data-drag-kind="pasta"` : ""}>
+      <button class="folder-card__hit" data-action="open-folder" data-id="${escapeHtml(folder.id)}" aria-label="Abrir a pasta ${escapeHtml(folder.nome)}"></button>
+      <div class="folder-card__icon">${icon(folder.icone === "link" ? "folder" : folder.icone, 20)}</div>
+      <div class="folder-card__body">
+        <div class="folder-card__name">${escapeHtml(folder.nome)}</div>
+        <div class="folder-card__meta">${meta}</div>
+      </div>
+      <div class="shortcut__admin">
+        <button data-action="edit-folder" data-id="${escapeHtml(folder.id)}" title="Editar pasta">${icon("edit", 14)}</button>
+        <button data-action="delete-folder" data-id="${escapeHtml(folder.id)}" title="Excluir pasta">${icon("trash", 14)}</button>
+      </div>
+    </article>`;
+  }
+
+  const ordenarAtalhos = (a, b) => {
+    if ((a.ordem || 0) !== (b.ordem || 0)) return (a.ordem || 0) - (b.ordem || 0);
+    return String(a.titulo).localeCompare(String(b.titulo), "pt-BR");
+  };
+
+  function renderLinks(links, folderId, search) {
     const grid = document.getElementById("linkGrid");
     if (!grid) return;
+    renderLinkCrumbs(folderId, search);
+
+    const bloco = (titulo, conteudo, classe = "shortcuts") => `
+      <section class="link-block">
+        ${titulo ? `<h3 class="link-block__title">${titulo}</h3>` : ""}
+        <div class="${classe}">${conteudo}</div>
+      </section>`;
 
     const term = slugify(search || "");
-    let list = [...links];
-    if (activeCategory) list = list.filter((link) => link.categoria === activeCategory);
     if (term) {
-      list = list.filter((link) =>
-        slugify([link.titulo, link.descricao, link.url, link.categoria].join(" ")).includes(term));
-    }
-    list.sort((a, b) => {
-      if ((a.ordem || 0) !== (b.ordem || 0)) return (a.ordem || 0) - (b.ordem || 0);
-      return String(a.titulo).localeCompare(String(b.titulo), "pt-BR");
-    });
-
-    if (!list.length) {
-      grid.innerHTML = emptyState({
-        title: activeCategory || term ? "Nenhum atalho encontrado" : "Nenhum atalho cadastrado",
-        text: activeCategory || term
-          ? "Ajuste a busca ou escolha outra categoria."
-          : "Reúna aqui os links que a equipe usa todo dia.",
-        iconName: "link",
-        action: admin ? '<button class="btn btn--primary" data-action="new-link">Adicionar atalho</button>' : ""
-      });
+      const pastas = CATEGORY_REGISTRY.filter((item) => slugify(item.nome).includes(term));
+      const achados = links
+        .filter((link) => slugify([link.titulo, link.descricao, link.url, folderLabel(linkFolderId(link))].join(" ")).includes(term))
+        .sort(ordenarAtalhos);
+      if (!pastas.length && !achados.length) {
+        grid.innerHTML = emptyState({ title: "Nenhum atalho encontrado", text: "Tente outra palavra.", iconName: "link" });
+        return;
+      }
+      grid.innerHTML =
+        (pastas.length ? bloco("Pastas", pastas.map((item, i) => folderCard(item, links, i, false)).join(""), "folders") : "") +
+        (achados.length ? bloco(`Atalhos <span>${achados.length}</span>`, achados.map((link, i) => linkCard(link, i, true, true)).join("")) : "");
       return;
     }
-    grid.innerHTML = list.map((link, index) => linkCard(link, index, admin)).join("");
+
+    const pastas = folderChildren(folderId);
+    const aqui = links.filter((link) => (linkFolderId(link) || null) === (folderId || null)).sort(ordenarAtalhos);
+    const favoritos = folderId ? [] : links.filter((link) => link.favorito).sort(ordenarAtalhos);
+
+    let html = "";
+    if (favoritos.length) html += bloco(`${icon("star", 15)} Meus favoritos`, favoritos.map((link, i) => linkCard(link, i, true, true)).join(""));
+    if (pastas.length) html += bloco("Pastas", pastas.map((item, i) => folderCard(item, links, i)).join(""), "folders");
+    if (aqui.length) html += bloco(pastas.length || favoritos.length ? "Atalhos" : "", aqui.map((link, i) => linkCard(link, i, true)).join(""));
+
+    if (!html) {
+      html = emptyState({
+        title: folderId ? "Pasta vazia" : "Nenhum atalho cadastrado",
+        text: folderId ? "Adicione um atalho ou crie uma subpasta aqui." : "Reúna aqui os links que a equipe usa todo dia.",
+        iconName: "folder",
+        action: '<button class="btn btn--primary" data-action="new-link">Adicionar atalho</button>'
+      });
+    }
+    grid.innerHTML = html;
   }
 
   /** Reparte a agenda nas quatro abas. */
@@ -7151,7 +7818,8 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       { chave: "hoje",        rotulo: "Hoje",            icone: "clock",    total: doDia.length },
       { chave: "futuras",     rotulo: "Próximas",        icone: "calendar", total: futuras.length },
       { chave: "recorrentes", rotulo: "Recorrentes",     icone: "repeat",   total: series.size },
-      { chave: "passadas",    rotulo: "Já aconteceram",  icone: "book",     total: passadas.length }
+      { chave: "passadas",    rotulo: "Já aconteceram",  icone: "book",     total: passadas.length },
+      { chave: "mes",         rotulo: "Calendário",      icone: "grid",     total: "" }
     ];
 
     // Na primeira pintura, abre onde há o que ver.
@@ -7166,7 +7834,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       <button class="tab ${aba.chave === ativa ? "is-active" : ""}" role="tab"
               aria-selected="${aba.chave === ativa}" data-agenda-tab="${aba.chave}">
         ${icon(aba.icone, 15)} ${escapeHtml(aba.rotulo)}
-        <span class="tab__count">${aba.total}</span>
+        ${aba.total === "" ? "" : `<span class="tab__count">${aba.total}</span>`}
       </button>`).join("")}
     </div>`;
 
@@ -7176,6 +7844,11 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       iconName: "calendar",
       action: admin ? '<button class="btn btn--primary" data-action="new-meeting">Agendar reunião</button>' : ""
     });
+
+    if (ativa === "mes") {
+      container.innerHTML = barra + calendarioDeReunioes(meetings);
+      return;
+    }
 
     let painel = "";
     if (ativa === "hoje") {
@@ -7441,7 +8114,11 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     statusFilter: "",
     kpiFilter: "__all",
     areaFilter: "",
-    linkFilter: "",
+    linkFolder: "",
+    events: [],
+    eventFilter: "",
+    calMes: null,
+    agendaMes: null,
     filters: { departamento: "", equipe: "", cargo: "", responsavel: "" },
     loading: true,
     tokenRecuperacao: null,
@@ -7462,10 +8139,11 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
   const DOMINIO_PERMITIDO = "@editorainspire.com.br";
 
   const VIEW_TITLES = {
-    dashboard:  ["Visão geral", "Quem está disponível para a equipe agora"],
+    dashboard:  ["Início", "O resumo do dia da equipe"],
     equipe:     ["Equipe", "Todos os colaboradores cadastrados"],
     comunicados:["Comunicados", "Avisos internos da Editora Inspire"],
     reunioes:   ["Reuniões", "Agenda da equipe, sem conflito de horário"],
+    calendario: ["Calendário", "Lançamentos, eventos e datas"],
     organograma:["Organograma", "Como os departamentos se organizam"],
     atalhos:    ["Atalhos", "Links que a equipe usa todo dia"],
     usuarios:   ["Contas de acesso", "Quem entra no painel e com qual permissão"]
@@ -7697,7 +8375,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       // Perfil e dados na mesma requisição: o login abre o painel de uma vez.
       const { resultado } = await loadPainel([
         "users.me", "employees.list", "announcements.list", "announcements.audience",
-        "categories.list", "links.list", "meetings.list", "notifications.list", "org.list"
+        "categories.list", "links.list", "meetings.list", "notifications.list", "org.list", "events.list"
       ]);
       state.perfil = resultado["users.me"];
       if (!state.perfil) throw new ApiError(FRIENDLY.auth, { code: "auth" });
@@ -7766,7 +8444,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     try {
       const acoes = [
         "employees.list", "announcements.list", "announcements.audience",
-        "categories.list", "links.list", "meetings.list", "notifications.list", "org.list"
+        "categories.list", "links.list", "meetings.list", "notifications.list", "org.list", "events.list"
       ];
       if (state.isAdmin) acoes.push("users.list");
 
@@ -7799,6 +8477,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     if (resultado["links.list"]) state.links = resultado["links.list"];
     if (resultado["meetings.list"]) state.meetings = resultado["meetings.list"];
     if (resultado["org.list"]) state.organograma = resultado["org.list"];
+    if (resultado["events.list"]) state.events = resultado["events.list"];
     if (resultado["notifications.list"]) {
       state.avisos = resultado["notifications.list"];
       atualizarSino();
@@ -7852,6 +8531,613 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     banner.querySelector(".banner__text").textContent = message;
   }
 
+  // ==========================================================================
+  // Início do dia, Meu status, Calendário da editora, busca geral, senhas
+  // ==========================================================================
+
+  // ---------- Meu status ----------
+  /** A ficha da equipe ligada à conta de quem está usando o painel. */
+  const minhaFicha = () => findEmployee(state.perfil?.colaborador_id);
+
+  function renderMyStatus() {
+    const eu = minhaFicha();
+    const cartao = document.getElementById("myStatusCard");
+    const barra = document.getElementById("myStatusBar");
+    const primeiro = firstName(state.perfil?.nome || eu?.nome || "");
+    const hora = new Date().getHours();
+    const saudacao = hora < 12 ? "Bom dia" : hora < 18 ? "Boa tarde" : "Boa noite";
+
+    if (cartao) {
+      cartao.innerHTML = eu
+        ? `<span class="my-status__label">Seu status hoje</span>
+           ${statusBadge(eu.status)}
+           <span class="my-status__go">Atualizar ${icon("chevron", 12)}</span>`
+        : `<span class="my-status__label">Seu status</span>
+           <span class="my-status__hint">Sua conta ainda não tem ficha na equipe.</span>`;
+    }
+    if (barra) {
+      const retorno = eu && isAbsent(eu) && eu.dataRetorno ? ` · volta em ${formatDateShort(eu.dataRetorno)}` : "";
+      barra.innerHTML = `
+      <div class="hello">
+        <div>
+          <h2 class="hello__title">${saudacao}${primeiro ? `, ${escapeHtml(primeiro)}` : ""}!</h2>
+          <p class="hello__text">${eu
+            ? `Você está como <strong>${escapeHtml(eu.status)}</strong>${escapeHtml(retorno)}.`
+            : "Aqui está o resumo do dia da equipe."}</p>
+        </div>
+        ${eu ? `<button class="btn btn--ghost btn--sm" data-action="my-status">${icon("edit", 14)} Mudar meu status</button>` : ""}
+      </div>`;
+    }
+  }
+
+  function openMyStatus() {
+    const eu = minhaFicha();
+    if (!eu) {
+      Toast.warning("Sua conta ainda não está ligada a uma ficha da equipe. Fale com a administração.");
+      return;
+    }
+    Modal.open({
+      title: "Meu status",
+      subtitle: "A equipe vê a mudança na hora",
+      body: statusFormBody(eu, state.employees),
+      footer: `
+      <button class="btn btn--ghost" data-close>Cancelar</button>
+      <span class="spacer"></span>
+      <button class="btn btn--primary" id="saveMyStatus">${icon("check", 15)} Salvar</button>`,
+      onMount: (container) => {
+        container.querySelector("#saveMyStatus").addEventListener("click", async (event) => {
+          const data = Modal.formData();
+          const button = event.currentTarget;
+          button.disabled = true;
+          button.innerHTML = '<span class="spinner"></span> Salvando…';
+          try {
+            await call("employees.myStatus", {
+              status: data.status,
+              dataSaida: data.dataSaida,
+              dataRetorno: data.dataRetorno,
+              responsavel: data.responsavel,
+              motivo: data.motivo
+            });
+            Modal.close();
+            Toast.success("Seu status foi atualizado.");
+            await sync(true);
+          } catch (error) {
+            Toast.error(friendlyMessage(error));
+            button.disabled = false;
+            button.innerHTML = `${icon("check", 15)} Salvar`;
+          }
+        });
+      }
+    });
+  }
+
+  // ---------- Uso dos atalhos (fica só neste navegador) ----------
+  const USO_KEY = "gestao_inspire_uso_atalhos";
+  function lerUso() {
+    try { return JSON.parse(localStorage.getItem(USO_KEY) || "{}") || {}; } catch { return {}; }
+  }
+  function registrarUso(id) {
+    try {
+      const uso = lerUso();
+      uso[id] = (uso[id] || 0) + 1;
+      localStorage.setItem(USO_KEY, JSON.stringify(uso));
+    } catch { /* modo privado: sem contagem */ }
+  }
+  function atalhosMaisUsados(limite = 6) {
+    const uso = lerUso();
+    return state.links
+      .filter((link) => uso[link.id])
+      .sort((a, b) => uso[b.id] - uso[a.id])
+      .slice(0, limite);
+  }
+
+  // ---------- Início: resumo do dia ----------
+  function miniLink(link) {
+    const favicon = faviconOf(link.url);
+    return `
+    <a class="mini-link" href="${escapeHtml(hrefDe(link.url))}" target="_blank" rel="noopener noreferrer" data-uso="${escapeHtml(link.id)}">
+      <span class="mini-link__icon">${favicon ? `<img src="${escapeHtml(favicon)}" alt="" loading="lazy" onerror="this.remove()">` : ""}${icon("link", 14)}</span>
+      <span class="mini-link__name">${escapeHtml(link.titulo)}</span>
+      ${link.favorito ? `<span class="mini-link__star">${icon("star", 12)}</span>` : ""}
+    </a>`;
+  }
+
+  function renderToday() {
+    const grid = document.getElementById("todayGrid");
+    if (!grid) return;
+
+    const painel = (titulo, iconeNome, conteudo, acao = "", extra = "") => `
+      <section class="today-card">
+        <header class="today-card__head">
+          <span class="today-card__icon">${icon(iconeNome, 17)}</span>
+          <h3>${titulo}</h3>
+          ${extra}
+          ${acao}
+        </header>
+        <div class="today-card__body">${conteudo}</div>
+      </section>`;
+    const vazio = (texto) => `<p class="today-card__empty">${texto}</p>`;
+
+    // Fora hoje
+    const fora = state.employees.filter(isAbsent)
+      .sort((a, b) => String(a.dataRetorno || "9").localeCompare(String(b.dataRetorno || "9")));
+    const listaFora = fora.map((p) => `
+      <button class="today-row" data-action="view" data-id="${escapeHtml(p.id)}">
+        ${avatar(p, "avatar--xs")}
+        <span class="today-row__main"><strong>${escapeHtml(p.nome)}</strong><small>${escapeHtml(p.cargo || p.departamento || "")}</small></span>
+        <span class="today-row__side">${statusBadge(p.status)}${p.dataRetorno ? `<small>volta ${escapeHtml(formatDateShort(p.dataRetorno))}</small>` : ""}</span>
+      </button>`).join("");
+
+    // Para ler
+    const { active } = splitNotices(state.announcements);
+    const naoLidos = active.filter((a) => !a.vistoPorMim);
+    const listaLer = naoLidos.slice(0, 5).map((a) => `
+      <button class="today-row" data-action="open-notice" data-id="${escapeHtml(a.id)}">
+        <span class="today-row__dot" style="--dot:${(PRIORITIES[a.prioridade] || PRIORITIES["Baixa"]).color}"></span>
+        <span class="today-row__main"><strong>${escapeHtml(a.titulo)}</strong><small>${escapeHtml(a.autor || "Equipe Inspire")} · ${escapeHtml(timeAgo(a.data))}</small></span>
+        ${a.fixado ? `<span class="today-row__side">${icon("pin", 14)}</span>` : ""}
+      </button>`).join("");
+
+    // Atalhos
+    const favoritos = state.links.filter((l) => l.favorito);
+    const usados = atalhosMaisUsados(8).filter((l) => !l.favorito);
+    const meus = [...favoritos, ...usados].slice(0, 8);
+
+    // Próximos no calendário
+    const proximos = proximosEventos(21).slice(0, 5);
+    const listaEventos = proximos.map(({ evento, dia }) => {
+      const tipo = tipoEvento(evento.tipo);
+      return `
+      <button class="today-row" data-action="edit-event" data-id="${escapeHtml(evento.id)}">
+        <span class="today-row__date" style="--dot:${tipo.color}"><b>${dia.slice(8, 10)}</b>${MESES_CURTOS[Number(dia.slice(5, 7)) - 1]}</span>
+        <span class="today-row__main"><strong>${escapeHtml(evento.titulo)}</strong><small>${escapeHtml(evento.tipo)}${evento.hora ? ` · ${escapeHtml(evento.hora)}` : ""}</small></span>
+      </button>`;
+    }).join("");
+
+    grid.innerHTML =
+      painel("Fora hoje", "clock",
+        fora.length ? listaFora : vazio("Toda a equipe está disponível hoje."),
+        `<button class="link-btn" data-goto="equipe">Ver equipe</button>`,
+        `<span class="today-card__count">${fora.length} de ${state.employees.length}</span>`) +
+      painel("Para você ler", "megaphone",
+        naoLidos.length ? listaLer : vazio("Tudo lido. Nenhum comunicado esperando você."),
+        `<button class="link-btn" data-goto="comunicados">Comunicados</button>`,
+        naoLidos.length ? `<span class="today-card__count is-alert">${naoLidos.length}</span>` : "") +
+      painel("Seus atalhos", "star",
+        meus.length ? `<div class="mini-links">${meus.map(miniLink).join("")}</div>`
+          : vazio("Marque atalhos com a estrela e eles aparecem aqui. Os que você mais abre também."),
+        `<button class="link-btn" data-goto="atalhos">Atalhos</button>`) +
+      painel("Próximos no calendário", "calendar",
+        proximos.length ? listaEventos : vazio("Nada marcado para as próximas três semanas."),
+        `<button class="link-btn" data-goto="calendario">Calendário</button>`);
+  }
+
+  // ---------- Calendário da editora ----------
+  const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+  const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const DIAS_SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+
+  const EVENT_TYPES = Object.freeze({
+    "Lançamento":           { color: "#005DA5", icon: "book" },
+    "Pré-venda":            { color: "#E8A100", icon: "tag" },
+    "Evento":               { color: "#048C9D", icon: "megaphone" },
+    "Aniversário de autor": { color: "#C2417A", icon: "cake" },
+    "Prazo":                { color: "#D9534F", icon: "clock" },
+    "Outro":                { color: "#7A6BC4", icon: "star" }
+  });
+  const tipoEvento = (tipo) => EVENT_TYPES[tipo] || EVENT_TYPES.Outro;
+
+  const isoLocal = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const hojeIso = () => isoLocal(new Date());
+
+  /** Dias em que o evento aparece dentro de [inicio, fim] (datas ISO). */
+  function diasDoEvento(evento, inicio, fim) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(evento.data || "")) return [];
+    const dias = [];
+    const anos = evento.anual
+      ? [...new Set([Number(inicio.slice(0, 4)), Number(fim.slice(0, 4))])]
+      : [Number(evento.data.slice(0, 4))];
+    anos.forEach((ano) => {
+      const deslocamento = ano - Number(evento.data.slice(0, 4));
+      const comeco = new Date(`${evento.data}T12:00:00`);
+      comeco.setFullYear(comeco.getFullYear() + (evento.anual ? deslocamento : 0));
+      let termino = comeco;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(evento.data_fim || "") && evento.data_fim > evento.data) {
+        termino = new Date(`${evento.data_fim}T12:00:00`);
+        termino.setFullYear(termino.getFullYear() + (evento.anual ? deslocamento : 0));
+      }
+      for (let d = new Date(comeco), n = 0; d <= termino && n < 62; d.setDate(d.getDate() + 1), n += 1) {
+        const iso = isoLocal(d);
+        if (iso >= inicio && iso <= fim) dias.push(iso);
+      }
+    });
+    return dias;
+  }
+
+  function proximosEventos(diasAFrente = 30) {
+    const inicio = hojeIso();
+    const limite = new Date();
+    limite.setDate(limite.getDate() + diasAFrente);
+    const fim = isoLocal(limite);
+    const lista = [];
+    state.events.forEach((evento) => {
+      const dias = diasDoEvento(evento, inicio, fim);
+      if (dias.length) lista.push({ evento, dia: dias[0] });
+    });
+    return lista.sort((a, b) => a.dia.localeCompare(b.dia) || String(a.evento.hora).localeCompare(String(b.evento.hora)));
+  }
+
+  /**
+   * Grade de um mês. itens(iso) devolve [{ html }] para cada dia.
+   * escopo diz quem recebe os cliques de navegação ("eventos" ou "reunioes").
+   */
+  function gradeDoMes(ano, mes, itens, escopo, permitirNovo = false) {
+    const primeiro = new Date(ano, mes, 1);
+    const inicioGrade = new Date(ano, mes, 1 - primeiro.getDay());
+    const hoje = hojeIso();
+    const celulas = [];
+    for (let i = 0; i < 42; i += 1) {
+      const d = new Date(inicioGrade);
+      d.setDate(inicioGrade.getDate() + i);
+      if (i === 35 && d.getMonth() !== mes) break;
+      const iso = isoLocal(d);
+      const doMes = d.getMonth() === mes;
+      const conteudo = itens(iso);
+      celulas.push(`
+        <div class="cal__day ${doMes ? "" : "is-out"} ${iso === hoje ? "is-today" : ""}">
+          <div class="cal__num">
+            <span>${d.getDate()}</span>
+            ${permitirNovo && doMes ? `<button class="cal__add" data-action="new-event" data-date="${iso}" title="Novo evento neste dia">${icon("plus", 12)}</button>` : ""}
+          </div>
+          <div class="cal__items">${conteudo.slice(0, 4).map((item) => item.html).join("")}
+            ${conteudo.length > 4 ? `<span class="cal__more">+${conteudo.length - 4}</span>` : ""}</div>
+        </div>`);
+    }
+    return `
+    <div class="cal">
+      <div class="cal__head">
+        <h3>${MESES[mes]} <span>${ano}</span></h3>
+        <div class="cal__nav">
+          <button class="btn btn--ghost btn--sm" data-action="cal-nav" data-cal="${escopo}" data-dir="0">Hoje</button>
+          <button class="icon-btn icon-btn--sm" data-action="cal-nav" data-cal="${escopo}" data-dir="-1" aria-label="Mês anterior">${icon("chevron", 16)}</button>
+          <button class="icon-btn icon-btn--sm is-next" data-action="cal-nav" data-cal="${escopo}" data-dir="1" aria-label="Próximo mês">${icon("chevron", 16)}</button>
+        </div>
+      </div>
+      <div class="cal__week">${DIAS_SEMANA.map((d) => `<span>${d}</span>`).join("")}</div>
+      <div class="cal__grid">${celulas.join("")}</div>
+    </div>`;
+  }
+
+  function mesAtual(chave) {
+    if (!state[chave]) {
+      const d = new Date();
+      state[chave] = { ano: d.getFullYear(), mes: d.getMonth() };
+    }
+    return state[chave];
+  }
+  function navegarMes(chave, direcao) {
+    const atual = mesAtual(chave);
+    if (direcao === 0) {
+      const d = new Date();
+      state[chave] = { ano: d.getFullYear(), mes: d.getMonth() };
+    } else {
+      const d = new Date(atual.ano, atual.mes + direcao, 1);
+      state[chave] = { ano: d.getFullYear(), mes: d.getMonth() };
+    }
+  }
+
+  function renderCalendar() {
+    const alvo = document.getElementById("eventCalendar");
+    if (!alvo) return;
+    const { ano, mes } = mesAtual("calMes");
+    const filtro = state.eventFilter || "";
+    const eventos = state.events.filter((e) => !filtro || e.tipo === filtro);
+
+    const inicio = isoLocal(new Date(ano, mes, 1 - new Date(ano, mes, 1).getDay()));
+    const fim = isoLocal(new Date(ano, mes + 1, 14));
+    const porDia = new Map();
+    eventos.forEach((evento) => {
+      diasDoEvento(evento, inicio, fim).forEach((dia) => {
+        if (!porDia.has(dia)) porDia.set(dia, []);
+        porDia.get(dia).push(evento);
+      });
+    });
+
+    alvo.innerHTML = gradeDoMes(ano, mes, (iso) => (porDia.get(iso) || [])
+      .sort((a, b) => String(a.hora).localeCompare(String(b.hora)))
+      .map((evento) => {
+        const tipo = tipoEvento(evento.tipo);
+        return {
+          html: `<button class="cal__item" style="--item:${tipo.color}" data-action="edit-event" data-id="${escapeHtml(evento.id)}" title="${escapeHtml(evento.titulo)}">
+            ${evento.hora ? `<b>${escapeHtml(evento.hora)}</b> ` : ""}${escapeHtml(evento.titulo)}</button>`
+        };
+      }), "eventos", true);
+
+    // Filtros por tipo
+    const chips = document.getElementById("eventChips");
+    if (chips) {
+      const contagem = new Map();
+      state.events.forEach((e) => contagem.set(e.tipo, (contagem.get(e.tipo) || 0) + 1));
+      chips.innerHTML = [`<button class="chip ${!filtro ? "is-active" : ""}" data-event-filter="">Todos <span class="chip__count">${state.events.length}</span></button>`]
+        .concat(Object.entries(EVENT_TYPES).map(([nome, meta]) => `
+          <button class="chip ${filtro === nome ? "is-active" : ""}" style="--status-color:${meta.color};--status-soft:${meta.color}22" data-event-filter="${escapeHtml(nome)}">
+            <span class="chip__dot"></span>${escapeHtml(nome)} <span class="chip__count">${contagem.get(nome) || 0}</span>
+          </button>`)).join("");
+    }
+
+    // Próximos 60 dias
+    const lado = document.getElementById("eventUpcoming");
+    if (lado) {
+      const proximos = proximosEventos(60).filter(({ evento }) => !filtro || evento.tipo === filtro).slice(0, 12);
+      lado.innerHTML = `
+        <h3 class="cal-side__title">Próximos 60 dias</h3>
+        ${proximos.length ? proximos.map(({ evento, dia }) => {
+          const tipo = tipoEvento(evento.tipo);
+          return `
+          <button class="today-row" data-action="edit-event" data-id="${escapeHtml(evento.id)}">
+            <span class="today-row__date" style="--dot:${tipo.color}"><b>${dia.slice(8, 10)}</b>${MESES_CURTOS[Number(dia.slice(5, 7)) - 1]}</span>
+            <span class="today-row__main"><strong>${escapeHtml(evento.titulo)}</strong><small>${escapeHtml(evento.tipo)}${evento.hora ? ` · ${escapeHtml(evento.hora)}` : ""}${evento.anual ? " · todo ano" : ""}</small></span>
+          </button>`;
+        }).join("") : '<p class="today-card__empty">Nada marcado. Clique no + de um dia para criar.</p>'}`;
+    }
+  }
+
+  function eventFormBody(evento = {}) {
+    const value = (key) => escapeHtml(evento[key] || "");
+    const tipoAtual = evento.tipo || "Evento";
+    const tipos = Object.keys(EVENT_TYPES)
+      .map((t) => `<option value="${escapeHtml(t)}" ${t === tipoAtual ? "selected" : ""}>${escapeHtml(t)}</option>`).join("");
+    return `
+    <form class="form-grid" id="eventForm" novalidate>
+      <input type="hidden" name="id" value="${value("id")}">
+      <div class="field span-2">
+        <label class="field__label" for="e-titulo">Título</label>
+        <input id="e-titulo" name="titulo" value="${value("titulo")}" placeholder="Ex.: Lançamento Sabedoria para Hoje" required>
+      </div>
+      <div class="field">
+        <label class="field__label" for="e-tipo">Tipo</label>
+        <select id="e-tipo" name="tipo">${tipos}</select>
+      </div>
+      <div class="field">
+        <label class="field__label" for="e-hora">Horário (opcional)</label>
+        <input id="e-hora" name="hora" type="time" value="${value("hora")}">
+      </div>
+      <div class="field">
+        <label class="field__label" for="e-data">Data</label>
+        <input id="e-data" name="data" type="date" value="${value("data")}" required>
+      </div>
+      <div class="field">
+        <label class="field__label" for="e-fim">Até (opcional)</label>
+        <input id="e-fim" name="data_fim" type="date" value="${value("data_fim")}">
+        <span class="field__hint">Para eventos de mais de um dia.</span>
+      </div>
+      <label class="check span-2">
+        <input type="checkbox" name="anual" data-single="1" id="e-anual" ${evento.anual ? "checked" : ""}>
+        <span>Repete todo ano (aniversários, datas comemorativas)</span>
+      </label>
+      <div class="field span-2">
+        <label class="field__label" for="e-link">Link (opcional)</label>
+        <input id="e-link" name="link" value="${value("link")}" placeholder="Ex.: página do evento, LP do livro">
+      </div>
+      <div class="field span-2">
+        <label class="field__label" for="e-desc">Descrição</label>
+        <textarea id="e-desc" name="descricao" placeholder="Detalhes, responsáveis, o que levar…">${value("descricao")}</textarea>
+      </div>
+      ${evento.link ? `<a class="link-btn span-2" href="${escapeHtml(hrefDe(evento.link))}" target="_blank" rel="noopener">${icon("external", 13)} Abrir o link</a>` : ""}
+    </form>`;
+  }
+
+  function openEventForm(evento = {}) {
+    const editing = Boolean(evento.id);
+    Modal.open({
+      title: editing ? "Editar evento" : "Novo evento",
+      subtitle: "Calendário da editora — toda a equipe vê e edita",
+      body: eventFormBody(evento),
+      footer: `
+      ${editing ? `<button class="btn btn--ghost btn--danger-text" id="deleteEvent">${icon("trash", 14)} Excluir</button>` : `<button class="btn btn--ghost" data-close>Cancelar</button>`}
+      <span class="spacer"></span>
+      <button class="btn btn--primary" id="saveEvent">${icon("check", 15)} Salvar</button>`,
+      onMount: (container) => {
+        const tipo = container.querySelector("#e-tipo");
+        const anual = container.querySelector("#e-anual");
+        tipo?.addEventListener("change", () => {
+          if (!editing && tipo.value === "Aniversário de autor") anual.checked = true;
+        });
+        container.querySelector("#saveEvent").addEventListener("click", async (event) => {
+          const data = Modal.formData();
+          if (!data.titulo) { Toast.warning("Dê um título ao evento."); return; }
+          if (!data.data) { Toast.warning("Escolha a data."); return; }
+          if (data.data_fim && data.data_fim < data.data) { Toast.warning("A data final vem antes da inicial."); return; }
+          const button = event.currentTarget;
+          button.disabled = true;
+          button.innerHTML = '<span class="spinner"></span> Salvando…';
+          try {
+            await call(editing ? "events.update" : "events.create", data);
+            Modal.close();
+            Toast.success(editing ? "Evento atualizado." : "Evento criado.");
+            const [a, m] = data.data.split("-").map(Number);
+            state.calMes = { ano: a, mes: m - 1 };
+            await sync(true);
+          } catch (error) {
+            Toast.error(friendlyMessage(error));
+            button.disabled = false;
+            button.innerHTML = `${icon("check", 15)} Salvar`;
+          }
+        });
+        container.querySelector("#deleteEvent")?.addEventListener("click", async () => {
+          Modal.close();
+          const ok = await Modal.confirm({
+            title: "Excluir evento",
+            text: `<strong>${escapeHtml(evento.titulo)}</strong> sai do calendário para toda a equipe.`
+          });
+          if (!ok) return;
+          try {
+            await call("events.delete", { id: evento.id });
+            Toast.success("Evento excluído.");
+            await sync(true);
+          } catch (error) {
+            Toast.error(friendlyMessage(error));
+          }
+        });
+      }
+    });
+  }
+
+  // ---------- Reuniões em calendário e Google Agenda ----------
+  function gcalUrl(meeting) {
+    const limpa = (data, hora) => `${String(data).replace(/-/g, "")}T${String(hora || "09:00").slice(0, 5).replace(":", "")}00`;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(meeting.data || "")) return "";
+    const inicio = limpa(meeting.data, meeting.inicio);
+    const fim = limpa(meeting.data, meeting.fim || meeting.inicio);
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: meeting.titulo || "Reunião",
+      dates: `${inicio}/${fim}`,
+      ctz: "America/Sao_Paulo",
+      details: [meeting.pauta, meeting.link ? `Chamada: ${hrefDe(meeting.link)}` : ""].filter(Boolean).join("\n\n"),
+      location: meeting.modo === "Online" ? hrefDe(meeting.link || "") : (meeting.local || "")
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
+  function calendarioDeReunioes(meetings) {
+    const { ano, mes } = mesAtual("agendaMes");
+    const porDia = new Map();
+    meetings.filter((m) => m.status !== "Cancelada").forEach((m) => {
+      if (!porDia.has(m.data)) porDia.set(m.data, []);
+      porDia.get(m.data).push(m);
+    });
+    return gradeDoMes(ano, mes, (iso) => (porDia.get(iso) || [])
+      .sort((a, b) => String(a.inicio).localeCompare(String(b.inicio)))
+      .map((m) => ({
+        html: `<button class="cal__item" style="--item:${m.modo === "Online" ? "var(--info)" : "var(--success)"}"
+                 ${state.podeEditar ? `data-action="edit-meeting" data-id="${escapeHtml(m.id)}"` : ""}
+                 title="${escapeHtml(`${m.inicio || ""} ${m.titulo}${m.local ? ` · ${m.local}` : ""}`)}">
+                 <b>${escapeHtml(String(m.inicio || "").slice(0, 5))}</b> ${escapeHtml(m.titulo)}</button>`
+      })), "reunioes");
+  }
+
+  // ---------- Busca geral ----------
+  function renderSearchResults(termo) {
+    const caixa = document.getElementById("searchResults");
+    if (!caixa) return;
+    const t = slugify(termo || "");
+    if (!t || state.view === "atalhos") { caixa.hidden = true; caixa.innerHTML = ""; return; }
+
+    const casa = (...campos) => slugify(campos.join(" ")).includes(t);
+    const grupos = [
+      ["Pessoas", state.employees.filter((p) => casa(p.nome, p.cargo, p.departamento, p.equipe, p.email)).slice(0, 5)
+        .map((p) => `<button class="sr-item" data-action="view" data-id="${escapeHtml(p.id)}">${avatar(p, "avatar--xs")}<span><strong>${escapeHtml(p.nome)}</strong><small>${escapeHtml([p.cargo, p.departamento].filter(Boolean).join(" · "))}</small></span>${statusBadge(p.status)}</button>`)],
+      ["Comunicados", state.announcements.filter((a) => casa(a.titulo, a.mensagem, a.autor)).slice(0, 4)
+        .map((a) => `<button class="sr-item" data-action="open-notice" data-id="${escapeHtml(a.id)}"><span class="sr-item__icon">${icon("megaphone", 15)}</span><span><strong>${escapeHtml(a.titulo)}</strong><small>${escapeHtml(timeAgo(a.data))}</small></span></button>`)],
+      ["Reuniões", state.meetings.filter((m) => casa(m.titulo, m.pauta, m.local)).slice(0, 4)
+        .map((m) => `<button class="sr-item" data-action="search-meeting" data-id="${escapeHtml(m.titulo)}"><span class="sr-item__icon">${icon("calendar", 15)}</span><span><strong>${escapeHtml(m.titulo)}</strong><small>${escapeHtml(formatDate(m.data))} · ${escapeHtml(m.inicio || "")}</small></span></button>`)],
+      ["Calendário", state.events.filter((e) => casa(e.titulo, e.tipo, e.descricao)).slice(0, 4)
+        .map((e) => `<button class="sr-item" data-action="edit-event" data-id="${escapeHtml(e.id)}"><span class="sr-item__icon" style="color:${tipoEvento(e.tipo).color}">${icon("calendar", 15)}</span><span><strong>${escapeHtml(e.titulo)}</strong><small>${escapeHtml(e.tipo)} · ${escapeHtml(e.anual ? `${e.data.slice(8, 10)}/${e.data.slice(5, 7)} (todo ano)` : formatDate(e.data))}</small></span></button>`)],
+      ["Atalhos", state.links.filter((l) => casa(l.titulo, l.descricao, l.url, l.login)).slice(0, 5)
+        .map((l) => `<a class="sr-item" href="${escapeHtml(hrefDe(l.url))}" target="_blank" rel="noopener" data-uso="${escapeHtml(l.id)}"><span class="sr-item__icon">${icon("link", 15)}</span><span><strong>${escapeHtml(l.titulo)}</strong><small>${escapeHtml(folderLabel(linkFolderId(l)) || domainOf(l.url))}</small></span></a>`)]
+    ].filter(([, itens]) => itens.length);
+
+    caixa.innerHTML = grupos.length
+      ? grupos.map(([nome, itens]) => `<div class="sr-group"><span class="sr-group__title">${nome}</span>${itens.join("")}</div>`).join("")
+      : `<p class="sr-empty">Nada encontrado para "${escapeHtml(termo)}".</p>`;
+    caixa.hidden = false;
+  }
+
+  // ---------- Atalhos: senha, cópia, ordem ----------
+  async function copiarTexto(texto, mensagem = "Copiado.") {
+    try {
+      await navigator.clipboard.writeText(texto);
+      Toast.success(mensagem);
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = texto;
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); Toast.success(mensagem); } catch { Toast.error("Não foi possível copiar."); }
+      area.remove();
+    }
+  }
+
+  async function buscarSenha(id) {
+    const resposta = await call("links.password", { id });
+    return resposta?.senha || "";
+  }
+
+  async function mostrarSenha(id, botao) {
+    const alvo = document.querySelector(`[data-senha-de="${CSS.escape(id)}"]`);
+    if (!alvo) return;
+    if (alvo.dataset.aberta === "1") {
+      alvo.textContent = "••••••••";
+      alvo.dataset.aberta = "";
+      if (botao) botao.innerHTML = icon("eye", 14);
+      return;
+    }
+    try {
+      const senha = await buscarSenha(id);
+      alvo.textContent = senha || "(vazia)";
+      alvo.dataset.aberta = "1";
+      if (botao) botao.innerHTML = icon("ban", 14);
+      // Esconde de novo sozinha, para não ficar aberta na tela.
+      setTimeout(() => { if (alvo.dataset.aberta === "1") mostrarSenha(id, botao); }, 20000);
+    } catch (error) {
+      Toast.error(friendlyMessage(error));
+    }
+  }
+
+  /** Arrastar e soltar dentro da pasta aberta. Grava a nova ordem de uma vez. */
+  function bindLinkDrag() {
+    const area = document.getElementById("linkGrid");
+    if (!area || area.dataset.dragPronto) return;
+    area.dataset.dragPronto = "1";
+    let arrastado = null;
+
+    area.addEventListener("dragstart", (event) => {
+      const card = event.target.closest("[data-drag-id]");
+      if (!card) return;
+      arrastado = card;
+      card.classList.add("is-dragging");
+      event.dataTransfer.effectAllowed = "move";
+      try { event.dataTransfer.setData("text/plain", card.dataset.dragId); } catch { /* nada */ }
+    });
+    area.addEventListener("dragover", (event) => {
+      if (!arrastado) return;
+      const alvo = event.target.closest("[data-drag-id]");
+      if (!alvo || alvo === arrastado || alvo.parentElement !== arrastado.parentElement) return;
+      event.preventDefault();
+      const caixa = alvo.getBoundingClientRect();
+      const depois = (event.clientX - caixa.left) > caixa.width / 2;
+      alvo.parentElement.insertBefore(arrastado, depois ? alvo.nextSibling : alvo);
+    });
+    area.addEventListener("dragend", async () => {
+      if (!arrastado) return;
+      const grade = arrastado.parentElement;
+      arrastado.classList.remove("is-dragging");
+      const tipo = arrastado.dataset.dragKind;
+      arrastado = null;
+      const ids = [...grade.querySelectorAll(":scope > [data-drag-id]")].map((el) => el.dataset.dragId);
+      const novaOrdem = ids.map((id, i) => ({ id, ordem: (i + 1) * 10 }));
+      const fonte = tipo === "pasta" ? CATEGORY_REGISTRY : state.links;
+      const mudou = novaOrdem.some(({ id, ordem }) => {
+        const item = fonte.find((x) => String(x.id) === id);
+        return item && (item.ordem || 0) !== ordem;
+      });
+      if (!mudou) return;
+      novaOrdem.forEach(({ id, ordem }) => {
+        const item = fonte.find((x) => String(x.id) === id);
+        if (item) item.ordem = ordem;
+      });
+      try {
+        await call("links.reorder", tipo === "pasta" ? { pastas: novaOrdem } : { atalhos: novaOrdem });
+        Toast.success("Ordem salva.");
+      } catch (error) {
+        Toast.error(friendlyMessage(error));
+        await sync(true);
+      }
+    });
+  }
+
+
   // ---------- Desenho geral ----------
   function render() {
     // Os cartões recebem "pode editar", não "é admin": o editor também
@@ -7869,6 +9155,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     document.getElementById("navCountNotices").textContent = splitNotices(state.announcements).active.length;
     document.getElementById("navCountLinks").textContent = state.links.length;
     document.getElementById("navCountMeetings").textContent = upcomingMeetings(state.meetings).length;
+    document.getElementById("navCountEvents").textContent = proximosEventos(30).length;
     atualizarSeloContas();
 
     document.getElementById("kpis").innerHTML = renderKPIs(state.employees, state.kpiFilter);
@@ -7878,6 +9165,9 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     renderBirthdays(state.employees);
     renderBirthdayNotice(state.employees);
     renderMeetingStrip(state.meetings);
+    renderMyStatus();
+    renderToday();
+    renderCalendar();
 
     const filtered = sortEmployees(applyFilters(state.employees, state));
     const grid = document.getElementById("employeeGrid");
@@ -7911,8 +9201,9 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
     renderAreaChips(state.announcements, state.areaFilter);
     renderNoticesSection(state.announcements, state.employees, admin, state.areaFilter);
-    renderLinkChips(state.links, state.linkFilter);
-    renderLinks(state.links, admin, state.linkFilter, state.search);
+    if (state.linkFolder && !folderById(state.linkFolder)) state.linkFolder = "";
+    renderLinks(state.links, state.linkFolder, state.search);
+    bindLinkDrag();
     renderAgenda(state.meetings, state.employees, admin);
     renderOrganograma(state.employees, state.organograma, admin);
     renderUserTable();
@@ -7994,6 +9285,8 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
   // Sobrou só nos Atalhos. Na Visão geral a grade se recorta pelos chips de
   // status e pelos quatro filtros logo abaixo, que fazem o mesmo trabalho.
   const VIEWS_COM_BUSCA = new Set(["atalhos"]);
+  // A busca do topo agora fica em todas as telas: nos Atalhos ela filtra a
+  // grade; nas outras abre a lista de resultados de tudo.
 
   function switchView(view) {
     state.view = view;
@@ -8010,18 +9303,18 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
     const busca = document.getElementById("searchBox");
     if (busca) {
-      const vale = VIEWS_COM_BUSCA.has(view);
-      busca.hidden = !vale;
-      if (!vale && state.search) {
+      busca.hidden = false;
+      if (state.search) {
         state.search = "";
         document.getElementById("search").value = "";
       }
+      renderSearchResults("");
     }
 
     document.querySelectorAll(".view").forEach((section) => {
       section.classList.toggle("is-active", section.id === `view-${view}`);
     });
-    document.querySelectorAll(".nav__item").forEach((item) => {
+    document.querySelectorAll(".nav__item, .bottom-nav__item[data-view]").forEach((item) => {
       item.classList.toggle("is-active", item.dataset.view === view);
     });
     const [title, subtitle] = VIEW_TITLES[view] || VIEW_TITLES.dashboard;
@@ -8206,10 +9499,44 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       <button class="btn btn--gold" id="saveNotice">${icon("check", 15)} ${editing ? "Salvar" : "Publicar"}</button>`,
       onMount: (container) => {
         bindAreaPicker(container);
+        // Anexos: os salvos voltam com "caminho"; os novos vão como data:URL.
+        const anexos = (announcement.anexos || []).map(({ link, ...resto }) => resto);
+        const lista = container.querySelector("#anexosList");
+        const desenhar = () => {
+          lista.innerHTML = anexos.length ? anexos.map((a, i) => `
+            <span class="anexo-chip">${icon(a.url ? "link" : "file", 13)} ${escapeHtml(a.nome)}
+              <button type="button" data-tirar="${i}" title="Remover">${icon("x", 11)}</button></span>`).join("")
+            : '<span class="muted" style="font-size:12.5px">Nenhum anexo.</span>';
+        };
+        desenhar();
+        lista.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-tirar]");
+          if (!b) return;
+          anexos.splice(Number(b.dataset.tirar), 1);
+          desenhar();
+        });
+        container.querySelector("#anexoFile").addEventListener("change", async (e) => {
+          for (const arquivo of [...e.target.files]) {
+            if (arquivo.size > 10 * 1024 * 1024) { Toast.warning(`"${arquivo.name}" passou de 10 MB.`); continue; }
+            anexos.push({ nome: arquivo.name, tipo: arquivo.type, dado: await readFileAsDataURL(arquivo) });
+          }
+          e.target.value = "";
+          desenhar();
+        });
+        container.querySelector("#anexoLinkAdd").addEventListener("click", () => {
+          const url = container.querySelector("#anexoLinkUrl").value.trim();
+          if (!url) { Toast.warning("Cole o link."); return; }
+          const nome = container.querySelector("#anexoLinkNome").value.trim() || domainOf(url) || "Link";
+          anexos.push({ nome, url });
+          container.querySelector("#anexoLinkUrl").value = "";
+          container.querySelector("#anexoLinkNome").value = "";
+          desenhar();
+        });
         container.querySelector("#saveNotice").addEventListener("click", async (event) => {
           const data = Modal.formData();
           if (!data.titulo || !data.mensagem) { Toast.warning("Preencha título e mensagem."); return; }
           data.areas = normalizeAreas(data.areas);
+          data.anexos = anexos;
 
           const button = event.currentTarget;
           button.disabled = true;
@@ -8232,6 +9559,37 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         });
       }
     });
+  }
+
+  async function togglePin(id) {
+    const aviso = state.announcements.find((item) => String(item.id) === String(id));
+    if (!aviso) return;
+    try {
+      await call("announcements.pin", { id, fixado: !aviso.fixado });
+      Toast.success(aviso.fixado ? "Comunicado solto do topo." : "Comunicado fixado no topo.");
+      await sync(true);
+    } catch (error) {
+      Toast.error(friendlyMessage(error));
+    }
+  }
+
+  async function lembrarLeitura(id) {
+    const aviso = state.announcements.find((item) => String(item.id) === String(id));
+    if (!aviso) return;
+    const faltam = Math.max(0, state.audiencia.length - (aviso.leituras || []).length);
+    const ok = await Modal.confirm({
+      title: "Lembrar quem não leu",
+      text: `${faltam} pessoa${faltam === 1 ? "" : "s"} ainda não confirmou a leitura de <strong>${escapeHtml(aviso.titulo)}</strong>. Elas recebem um aviso no sino.`,
+      confirmLabel: "Enviar lembrete",
+      danger: false
+    });
+    if (!ok) return;
+    try {
+      const r = await call("announcements.remind", { id });
+      Toast.success(`Lembrete enviado para ${r?.avisados ?? faltam} pessoa${(r?.avisados ?? faltam) === 1 ? "" : "s"}.`);
+    } catch (error) {
+      Toast.error(friendlyMessage(error));
+    }
   }
 
   async function removeNotice(id) {
@@ -8700,7 +10058,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     });
   }
 
-  // ---------- Atalhos e categorias ----------
+  // ---------- Atalhos e pastas ----------
   function openLinkForm(link = {}) {
     const editing = Boolean(link.id);
     Modal.open({
@@ -8712,15 +10070,18 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       <span class="spacer"></span>
       <button class="btn btn--primary" id="saveLink">${icon("check", 15)} ${editing ? "Salvar" : "Adicionar"}</button>`,
       onMount: (container) => {
-        container.querySelector("#manageCategories")?.addEventListener("click", () => {
-          Modal.close();
-          setTimeout(() => openCategories(() => setTimeout(() => openLinkForm(link), 260)), 300);
+        container.querySelector("#toggleSenha")?.addEventListener("click", () => {
+          const campo = container.querySelector("#l-senha");
+          campo.type = campo.type === "password" ? "text" : "password";
         });
-
         container.querySelector("#saveLink").addEventListener("click", async (event) => {
           const data = Modal.formData();
           if (!data.titulo || !data.url) { Toast.warning("Preencha título e endereço."); return; }
+          if (!data.senha) delete data.senha;
+          if (!data.limparSenha) delete data.limparSenha;
           data.ordem = Number(data.ordem) || 0;
+          data.pasta_id = data.pasta_id || null;
+          data.categoria = folderById(data.pasta_id)?.nome || "";
           if (!pareceEndereco(data.url)) {
             const segue = await Modal.confirm({
               title: "Endereço estranho",
@@ -8729,7 +10090,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
               confirmLabel: "Salvar assim",
               danger: false
             });
-            if (!segue) { openLinkForm(link); return; }
+            if (!segue) { const { senha, ...semSenha } = data; openLinkForm({ ...link, ...semSenha }); return; }
           }
 
           const button = event.currentTarget;
@@ -8756,7 +10117,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     if (!link) return;
     const ok = await Modal.confirm({
       title: "Excluir atalho",
-      text: `<strong>${escapeHtml(link.titulo)}</strong> sai da lista.`
+      text: `<strong>${escapeHtml(link.titulo)}</strong> sai da lista para toda a equipe.`
     });
     if (!ok) return;
     try {
@@ -8768,39 +10129,30 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     }
   }
 
-  function openCategories(onClose = null) {
-    Modal.open({
-      title: "Categorias de atalho",
-      subtitle: "Nome, cor e ícone de cada grupo",
-      body: categoriesBody(state.links),
-      footer: `<button class="btn btn--ghost btn--block" data-close>Fechar</button>`,
-      onMount: (container) => {
-        container.querySelectorAll("[data-cat-action]").forEach((button) => {
-          button.addEventListener("click", () => {
-            const action = button.dataset.catAction;
-            const id = button.dataset.id;
-            const category = getCategories().find((item) => item.id === id);
-            Modal.close();
-            setTimeout(() => {
-              if (action === "new") openCategoryForm({}, onClose);
-              else if (action === "edit" && category) openCategoryForm(category, onClose);
-              else if (action === "delete" && category) openCategoryDelete(category, onClose);
-            }, 280);
-          });
-        });
-        if (onClose) {
-          container.querySelector("[data-close]").addEventListener("click", () => setTimeout(onClose, 300));
-        }
-      }
-    });
+  /** Favorito é de cada pessoa: muda na tela na hora e grava em seguida. */
+  async function toggleFavorite(id) {
+    const link = state.links.find((item) => String(item.id) === String(id));
+    if (!link) return;
+    const novo = !link.favorito;
+    link.favorito = novo;
+    renderLinks(state.links, state.linkFolder, state.search);
+    try {
+      await favoriteLink(id, novo);
+      Toast.success(novo ? "Adicionado aos seus favoritos." : "Removido dos favoritos.");
+    } catch (error) {
+      link.favorito = !novo;
+      renderLinks(state.links, state.linkFolder, state.search);
+      Toast.error(friendlyMessage(error));
+    }
   }
 
-  function openCategoryForm(category = {}, onClose = null) {
-    const editing = Boolean(category.id);
+  function openFolderForm(folder = {}) {
+    if (!folder) return;
+    const editing = Boolean(folder.id);
     Modal.open({
-      title: editing ? "Editar categoria" : "Nova categoria",
+      title: editing ? "Editar pasta" : "Nova pasta",
       size: "sm",
-      body: categoryFormBody(category),
+      body: categoryFormBody(folder),
       footer: `
       <button class="btn btn--ghost" data-close>Cancelar</button>
       <span class="spacer"></span>
@@ -8809,27 +10161,29 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         bindCategoryForm(container);
         container.querySelector("#saveCategory").addEventListener("click", async (event) => {
           const data = Modal.formData();
-          if (!data.nome) { Toast.warning("Dê um nome à categoria."); return; }
+          if (!data.nome) { Toast.warning("Dê um nome à pasta."); return; }
           data.ordem = Number(data.ordem) || 0;
+          data.parent_id = data.parent_id || null;
 
           const button = event.currentTarget;
           button.disabled = true;
           button.innerHTML = '<span class="spinner"></span> Salvando…';
           try {
             if (editing) {
-              const nomeAntigo = category.nome;
+              const nomeAntigo = folder.nome;
               await updateCategory(data);
               if (nomeAntigo !== data.nome) {
-                const afetados = state.links.filter((link) => link.categoria === nomeAntigo);
-                for (const link of afetados) await updateLink({ ...link, categoria: data.nome });
+                // O nome também fica gravado no atalho, para versões antigas da página.
+                const afetados = state.links.filter((link) => linkFolderId(link) === folder.id);
+                for (const link of afetados) await updateLink({ ...link, pasta_id: folder.id, categoria: data.nome });
               }
             } else {
-              await createCategory(data);
+              const criada = await createCategory(data);
+              if (criada?.id) state.linkFolder = criada.id;
             }
             Modal.close();
-            Toast.success(editing ? "Categoria atualizada." : "Categoria criada.");
+            Toast.success(editing ? "Pasta atualizada." : "Pasta criada.");
             await sync(true);
-            setTimeout(() => openCategories(onClose), 300);
           } catch (error) {
             Toast.error(friendlyMessage(error));
             button.disabled = false;
@@ -8840,47 +10194,33 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
     });
   }
 
-  function openCategoryDelete(category, onClose = null) {
-    const usados = state.links.filter((link) => link.categoria === category.nome);
-    const outras = getCategories().filter((item) => item.id !== category.id);
+  async function openFolderDelete(folder) {
+    if (!folder) return;
+    const ids = folderDescendants(folder.id);
+    const atalhos = state.links.filter((link) => linkFolderId(link) === folder.id).length;
+    const subpastas = folderChildren(folder.id).length;
+    const destino = folderById(folder.parent_id)?.nome || "o início dos Atalhos";
+    const conteudo = [
+      atalhos ? `${atalhos} atalho${atalhos === 1 ? "" : "s"}` : "",
+      subpastas ? `${subpastas} subpasta${subpastas === 1 ? "" : "s"}` : ""
+    ].filter(Boolean).join(" e ");
 
-    if (usados.length && !outras.length) {
-      Toast.warning("Crie outra categoria antes de excluir esta — os atalhos precisam de destino.");
-      setTimeout(() => openCategories(onClose), 200);
-      return;
-    }
-
-    Modal.open({
-      title: "Excluir categoria",
-      size: "sm",
-      body: categoryDeleteBody(category, usados.length, outras),
-      footer: `
-      <button class="btn btn--ghost" data-close>Cancelar</button>
-      <span class="spacer"></span>
-      <button class="btn btn--danger" id="confirmCategoryDelete">Excluir</button>`,
-      onMount: (container) => {
-        container.querySelector("#confirmCategoryDelete").addEventListener("click", async (event) => {
-          const destino = container.querySelector("#moveTo")?.value;
-          const button = event.currentTarget;
-          button.disabled = true;
-          button.innerHTML = '<span class="spinner"></span> Excluindo…';
-          try {
-            if (usados.length && destino) {
-              for (const link of usados) await updateLink({ ...link, categoria: destino });
-            }
-            await deleteCategory(category.id);
-            Modal.close();
-            Toast.success("Categoria excluída.");
-            await sync(true);
-            setTimeout(() => openCategories(onClose), 300);
-          } catch (error) {
-            Toast.error(friendlyMessage(error));
-            button.disabled = false;
-            button.innerHTML = "Excluir";
-          }
-        });
-      }
+    const ok = await Modal.confirm({
+      title: "Excluir pasta",
+      text: conteudo
+        ? `<strong>${escapeHtml(folder.nome)}</strong> será excluída. Nada se perde: ${conteudo} vão para <strong>${escapeHtml(destino)}</strong>.`
+        : `<strong>${escapeHtml(folder.nome)}</strong> está vazia e será excluída.`,
+      confirmLabel: "Excluir pasta"
     });
+    if (!ok) return;
+    try {
+      await deleteCategory(folder.id);
+      if (ids.has(state.linkFolder)) state.linkFolder = folder.parent_id || "";
+      Toast.success("Pasta excluída.");
+      await sync(true);
+    } catch (error) {
+      Toast.error(friendlyMessage(error));
+    }
   }
 
   // ---------- Reuniões ----------
@@ -9598,7 +10938,7 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
   }
 
   function exportPDF() {
-    switchView("dashboard");
+    switchView("equipe");
     setTimeout(() => window.print(), 300);
   }
 
@@ -9727,9 +11067,10 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
 
   // ---------- Eventos ----------
   function bindEvents() {
-    document.querySelectorAll(".nav__item").forEach((item) => {
+    document.querySelectorAll(".nav__item, .bottom-nav__item[data-view]").forEach((item) => {
       item.addEventListener("click", () => switchView(item.dataset.view));
     });
+    document.getElementById("bottomMore")?.addEventListener("click", () => document.body.classList.add("nav-open"));
 
     document.getElementById("menuToggle").addEventListener("click", () => document.body.classList.toggle("nav-open"));
     document.getElementById("navBackdrop").addEventListener("click", () => document.body.classList.remove("nav-open"));
@@ -9755,14 +11096,38 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       if (menu === "refresh") sync();
       if (menu === "export-pdf") exportPDF();
       if (menu === "theme") Theme.toggle();
+      if (menu === "my-status") openMyStatus();
       if (menu === "logout") await sairDoApp();
     });
 
     const searchInput = document.getElementById("search");
     searchInput.addEventListener("input", debounce((event) => {
-      state.search = event.target.value;
-      render();
-    }, 240));
+      if (state.view === "atalhos") {
+        state.search = event.target.value;
+        renderLinks(state.links, state.linkFolder, state.search);
+      } else {
+        renderSearchResults(event.target.value);
+      }
+    }, 200));
+    searchInput.addEventListener("focus", () => renderSearchResults(searchInput.value));
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest("#searchBox")) renderSearchResults("");
+      const usado = event.target.closest("[data-uso]");
+      if (usado) registrarUso(usado.dataset.uso);
+      if (event.target.closest(".search__results [data-action], .search__results a")) {
+        searchInput.value = "";
+        setTimeout(() => renderSearchResults(""), 0);
+      }
+    });
+    document.getElementById("filtersToggle")?.addEventListener("click", () => {
+      document.getElementById("teamFilters").classList.toggle("is-open");
+    });
+    document.getElementById("eventChips")?.addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-event-filter]");
+      if (!chip) return;
+      state.eventFilter = chip.dataset.eventFilter;
+      renderCalendar();
+    });
 
     document.getElementById("kpis").addEventListener("click", (event) => {
       const card = event.target.closest("[data-kpi]");
@@ -9823,13 +11188,6 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       limparReuniao.hidden = true;
       renderAgenda(state.meetings, state.employees, state.podeEditar);
       campoReuniao.focus();
-    });
-
-    document.getElementById("linkChips").addEventListener("click", (event) => {
-      const chip = event.target.closest("[data-cat]");
-      if (!chip) return;
-      state.linkFilter = chip.dataset.cat;
-      render();
     });
 
     [["filterDept", "departamento"], ["filterTeam", "equipe"], ["filterRole", "cargo"], ["filterOwner", "responsavel"]]
@@ -9897,10 +11255,58 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
         case "edit-notice": openNoticeForm(state.announcements.find((item) => String(item.id) === String(id))); break;
         case "delete-notice": await removeNotice(id); break;
 
-        case "new-link": openLinkForm(); break;
+        case "new-link": openLinkForm({ pasta_id: state.linkFolder || null }); break;
         case "edit-link": openLinkForm(state.links.find((item) => String(item.id) === String(id))); break;
         case "delete-link": await removeLink(id); break;
-        case "categories": openCategories(); break;
+        case "fav-link": await toggleFavorite(id); break;
+        case "copy-link": {
+          const link = state.links.find((item) => String(item.id) === String(id));
+          if (link) await copiarTexto(hrefDe(link.url), "Link copiado.");
+          break;
+        }
+        case "copy-login": {
+          const link = state.links.find((item) => String(item.id) === String(id));
+          if (link?.login) await copiarTexto(link.login, "Login copiado.");
+          break;
+        }
+        case "copy-password":
+          try { await copiarTexto(await buscarSenha(id), "Senha copiada."); }
+          catch (error) { Toast.error(friendlyMessage(error)); }
+          break;
+        case "show-password": await mostrarSenha(id, button); break;
+        case "my-status": openMyStatus(); break;
+        case "new-event": openEventForm(button.dataset.date ? { data: button.dataset.date } : {}); break;
+        case "edit-event": {
+          const evento = state.events.find((item) => String(item.id) === String(id));
+          if (evento) openEventForm(evento);
+          break;
+        }
+        case "cal-nav": {
+          const chave = button.dataset.cal === "reunioes" ? "agendaMes" : "calMes";
+          navegarMes(chave, Number(button.dataset.dir));
+          if (chave === "calMes") renderCalendar();
+          else renderAgenda(state.meetings, state.employees, state.podeEditar);
+          break;
+        }
+        case "search-meeting": {
+          switchView("reunioes");
+          state.buscaReuniao = id;
+          const campo = document.getElementById("meetingSearch");
+          if (campo) campo.value = id;
+          const limpar = document.getElementById("meetingSearchClear");
+          if (limpar) limpar.hidden = false;
+          renderAgenda(state.meetings, state.employees, state.podeEditar);
+          break;
+        }
+        case "pin-notice": await togglePin(id); break;
+        case "remind-notice": await lembrarLeitura(id); break;
+        case "open-folder":
+          state.linkFolder = id || "";
+          renderLinks(state.links, state.linkFolder, state.search);
+          break;
+        case "new-folder": openFolderForm({ parent_id: state.linkFolder || null }); break;
+        case "edit-folder": openFolderForm(folderById(id)); break;
+        case "delete-folder": await openFolderDelete(folderById(id)); break;
 
         case "new-meeting": openMeetingForm(); break;
         case "toggle-serie": {
@@ -9950,7 +11356,8 @@ html[data-theme="dark"] .brand__mark { background: var(--secondary); color: #0B1
       if (event.key === "Escape" && document.activeElement === searchInput) {
         searchInput.value = "";
         state.search = "";
-        render();
+        renderSearchResults("");
+        if (state.view === "atalhos") renderLinks(state.links, state.linkFolder, state.search);
         searchInput.blur();
       }
     });
