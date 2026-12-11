@@ -3807,6 +3807,18 @@ a.anexo-chip:hover { border-color: var(--secondary); }
   .task-search { max-width: none; }
 }
 .emp__row--agendada { color: var(--secondary); font-weight: 500; }
+.destaques { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); margin: var(--sp-4) 0; }
+.destaque { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-xs); text-decoration: none; color: var(--text); transition: border-color .15s, transform .15s; }
+.destaque:hover { border-color: var(--secondary); transform: translateY(-1px); }
+.destaque__icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none;
+  background: linear-gradient(135deg, #00A1CF, #005091); color: #fff; }
+.destaque__icon svg { width: 22px; height: 22px; }
+.destaque__txt { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.destaque__txt strong { font-size: 15px; font-weight: 700; color: var(--primary); }
+.destaque__txt small { font-size: 12.5px; color: var(--text-mute); }
+.destaque__seta { width: 18px; height: 18px; color: var(--inspire); flex: none; }
+@media (max-width: 720px) { .destaques { grid-template-columns: 1fr; gap: 10px; } }
 </style>
 
   <script>
@@ -4157,6 +4169,18 @@ a.anexo-chip:hover { border-color: var(--secondary); }
         <!-- ========== Visão geral ========== -->
         <section class="view is-active" id="view-dashboard">
           <div id="myStatusBar"></div>
+          <div class="destaques">
+            <a class="destaque" href="https://claude.ai/artifact/DRWr72YQhjTgJXXduEQLgD" target="_blank" rel="noopener">
+              <span class="destaque__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+              <span class="destaque__txt"><strong>Planejamento anual</strong><small>Lançamentos, eventos e datas do ano</small></span>
+              <svg class="destaque__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="destaque" href="https://materiais.lojainspire.com.br/sabedoria-para-hoje" target="_blank" rel="noopener">
+              <span class="destaque__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
+              <span class="destaque__txt"><strong>Resumo da semana</strong><small>Tudo o que aconteceu na editora</small></span>
+              <svg class="destaque__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
           <div id="birthdayNotice"></div>
           <div id="highlight"></div>
           <div id="meetingStrip"></div>
